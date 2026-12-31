@@ -12,20 +12,22 @@
 @media(max-width:1080px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.shell{grid-template-columns:200px minmax(0,1fr)}.main{padding:22px}}
 @media(max-width:700px){.login{grid-template-columns:1fr;min-height:100vh}.login-info{min-height:auto;padding:30px;gap:24px}.login-info h1{font-size:33px;letter-spacing:-1px}.login-info p{font-size:14px}.features{display:none}.login-form{padding:35px 22px}.login-form form{width:100%}.shell{display:block}.sidebar{display:none;position:fixed;z-index:35;top:0;bottom:0;left:0;width:245px;box-shadow:0 0 0 100vw #14223970}.sidebar.mobile-open{display:flex}.mobile-menu{display:inline-flex}.top{padding:0 12px;height:58px}.top .online{display:none}.main{padding:15px}.page-title{align-items:start;flex-direction:column;margin-bottom:17px}.metrics{gap:10px}.metric{padding:12px}.metric strong{font-size:18px}.panel .panel-head,.panel .panel-body{padding:12px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.order-form .item-row{grid-template-columns:1fr 1fr}.item-row label:first-child{grid-column:1/-1}.item-row button{max-width:65px}.calendar div{min-height:58px;padding:3px}.calendar button{font-size:9px;padding:2px}.calendar .day-label{font-size:10px}.dialog-back{padding:8px}.invoice{padding:13px}h1{font-size:23px}.top .path{font-size:12px}}
 @media print{body{background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block!important}.invoice{max-width:none;padding:0!important} @page{size:A4;margin:13mm}}
-.auth-tabs{display:flex;gap:5px;padding:4px;background:#edf2f8;border-radius:10px}.auth-tabs button{flex:1;border-radius:7px;padding:11px;background:transparent;color:#58697e;font-weight:650}.auth-tabs button.selected{background:white;color:#2563eb;box-shadow:0 1px 6px #172d4d18}.auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.auth-links button{background:transparent;color:var(--blue);padding:2px 0;font-size:12px;font-weight:650;text-align:left}.auth-links button:hover{text-decoration:underline}.login-form form{gap:16px}.login-form .stack{gap:13px}.login-info{position:sticky;top:0;height:100vh}@media(max-width:760px){.login-info{position:static;height:auto}} </style>
+.auth-tabs{display:flex;gap:5px;padding:4px;background:#edf2f8;border-radius:10px}.auth-tabs button{flex:1;border-radius:7px;padding:11px;background:transparent;color:#58697e;font-weight:650}.auth-tabs button.selected{background:white;color:#2563eb;box-shadow:0 1px 6px #172d4d18}.auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.auth-links button{background:transparent;color:var(--blue);padding:2px 0;font-size:12px;font-weight:650;text-align:left}.auth-links button:hover{text-decoration:underline}.login-form form{gap:16px}.login-form .stack{gap:13px}.login-info{position:sticky;top:0;height:100vh}@media(max-width:760px){.login-info{position:static;height:auto}} 
+.admin-portal .login-info{background:#211740}.admin-portal .login-info .brand b{color:#c8b6ff}.admin-portal .login-info .features i{background:#48356a}.admin-portal .login-info .logo{background:#7953c8}.admin-portal .login-form .btn{background:#6c45bd}.admin-portal .login-form .auth-links button{color:#6944b5}.admin-portal .login-form input:focus{border-color:#7953c8;box-shadow:0 0 0 3px #7953c820}.platform-mode .sidebar .brand b{color:#6d48be}.platform-mode .workspace{background:#f2edfc;border-color:#e7dbfa}.platform-mode .workspace .avatar{color:#6d48be;background:#e4d9fa}.platform-mode .nav button.active{color:#6342b0;background:#f0eafa}.platform-mode .nav button:hover{background:#f5f0fc}.platform-mode .nav{gap:5px}.platform-mode .main{max-width:1450px}.platform-mode .metric{border-top:3px solid #d4c3f4}.platform-mode .metric strong{font-variant-numeric:tabular-nums}.platform-mode .badge{font-size:11px}.platform-mode .panel{border-radius:12px}.platform-action{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.platform-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#272044;color:#fff;padding:25px;border-radius:13px;margin:0 0 20px}.platform-hero h1{font-size:25px}.platform-hero p{color:#d9d2ea;margin-top:5px}.platform-hero .btn{background:white;color:#50318b}.public-notice{margin:14px 28px 0;background:#eef5ff;border:1px solid #d7e7fc;color:#275481;white-space:pre-wrap;padding:12px 15px;border-radius:9px}.login-form .public-notice{margin:0;font-size:13px}.platform-form{max-width:650px;display:grid;gap:14px;padding:20px}.platform-form .check-row{display:flex;align-items:center;gap:10px}.platform-form .check-row input{width:18px;height:18px}.platform-mode .top .path{color:#716588}.security-panel{padding:20px;display:grid;gap:14px;max-width:650px}.security-panel p{color:var(--muted)}.security-panel .btn{justify-self:start}.status-pill{font-weight:650;border-radius:20px;padding:4px 8px;font-size:12px;background:#e8f5ed;color:#176441}.status-pill.off{background:#faeaea;color:#aa3333}@media(max-width:760px){.platform-hero{align-items:start;flex-direction:column;padding:18px}.public-notice{margin:12px 14px 0}}
+</style>
 </head>
 <body>
 <section id="login" class="login">
   <aside class="login-info">
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
-    <div><h1>Semua pesanan.<br>Satu tempat.</h1><p>Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
-    <div class="features"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 2.0</small>
+    <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
+    <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
+    <small style="color:#b7c7de">KitOrder · Versi 3.0</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
       <div><h2 id="loginTitle">Masuk ke KitOrder</h2><p id="loginCaption" class="muted">Kelola usaha Anda dengan akun sendiri.</p></div>
-      <div class="auth-tabs" role="group" aria-label="Jenis akun"><button type="button" id="tabEmail" data-auth="email" class="selected">Pengguna</button><button type="button" id="tabAdmin" data-auth="admin">Pengelola</button></div>
+      <div id="loginAnnounce" class="public-notice" hidden></div>
       <div id="authFields" class="stack"></div>
       <div id="loginError" class="notice" role="alert" hidden></div>
     </form>
@@ -36,9 +38,9 @@
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v2.0</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v3.0</footer>
   </aside>
-  <section><header class="top"><div class="flex"><button class="btn secondary small mobile-menu" data-act="menu" aria-label="Buka menu">☰</button><span class="path">Workspace / <strong id="crumb">Dashboard</strong></span></div><div class="flex"><span class="online"><span class="dot"></span>Terhubung</span><button class="btn secondary small" data-act="refresh">↻ Muat ulang</button><button class="btn small" data-view="new">+ Pesanan</button></div></header>
+  <section><header class="top"><div class="flex"><button class="btn secondary small mobile-menu" data-act="menu" aria-label="Buka menu">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex"><span class="online"><span class="dot"></span>Terhubung</span><button class="btn secondary small" data-act="refresh">↻ Muat ulang</button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section>
 </div>
 <div id="modal" class="dialog-back" hidden><section class="dialog" role="dialog" aria-modal="true"><div class="panel-head"><h2 id="modalTitle"></h2><button class="close" data-act="close" aria-label="Tutup">×</button></div><div class="panel-body" id="modalBody"></div></section></div>
@@ -53,7 +55,7 @@ const date=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString('id-I
 const statuses=['Baru','Konfirmasi','Proses','Siap','Selesai','Batal'];
 const icons={dashboard:'<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/>',new:'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/>',orders:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',reminders:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',invoices:'<path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM8 8h8m-8 4h8m-8 4h4"/>',customers:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2m5-2a6 6 0 0 0-3-5m-2-9a3 3 0 0 1 0 6"/>',products:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/>',payments:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-14 6h4"/>',whatsapp:'<path d="M4 21l1-4a9 9 0 1 1 3 3zM9 8c-2 3 4 8 7 6"/>',reports:'<path d="M3 3v18h18M8 16v-5m5 5V7m5 9V4"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2 2m8.8 8.8 2 2m0-12.8-2 2m-8.8 8.8-2 2"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[k]||icons.orders)+'</svg>';
-const menus=[['dashboard','Dashboard'],['new','Transaksi baru'],['orders','Pesanan'],['calendar','Kalender'],['reminders','Pengingat'],['invoices','Invoice & nota'],['customers','Pelanggan'],['products','Produk & jasa'],['payments','Pembayaran'],['whatsapp','WhatsApp'],['reports','Laporan'],['settings','Pengaturan'],['users','Pengguna']];
+const menus=[['dashboard','Dashboard'],['new','Transaksi baru'],['orders','Pesanan'],['calendar','Kalender'],['reminders','Pengingat'],['invoices','Invoice & nota'],['customers','Pelanggan'],['products','Produk & jasa'],['payments','Pembayaran'],['whatsapp','WhatsApp'],['reports','Laporan'],['settings','Pengaturan']];
 let key='', state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]},view='dashboard', month=new Date(), toastTimer, notified=new Set(), busy=false;
 const active=o=>!['Selesai','Batal'].includes(o.status);
 const dueSoon=()=>state.orders.filter(o=>active(o)&&o.due&&new Date(o.due).getTime()<=Date.now()+Number(state.settings.reminderHours||24)*3600000).sort((a,b)=>Date.parse(a.due)-Date.parse(b.due));
@@ -72,17 +74,24 @@ async function api(action,data={}){
 }
 async function refresh(){state=await api('list');$('businessName').textContent=state.settings.name;$('businessType').textContent=state.settings.type||'Workspace';$('avatar').textContent=state.settings.name.slice(0,1).toUpperCase();document.documentElement.style.setProperty('--blue',/^#[0-9a-f]{6}$/i.test(state.settings.color)?state.settings.color:'#2563eb');}
 
-let accountRole='',authStage='email',pendingEmail='';
+const ADMIN_PORTAL=/\/admin\/?$/.test(location.pathname);
+const SESSION_KEY=ADMIN_PORTAL?'ko_admin_session':'ko_user_session';
+const defaultStage=ADMIN_PORTAL?'admin':'email';
+const adminMenus=[['adminhome','Dashboard admin'],['adminusers','Manajemen pengguna'],['adminbusiness','Manajemen usaha'],['adminactivity','Aktivitas'],['adminannouncement','Pengumuman'],['adminsystem','Pengaturan sistem'],['adminsecurity','Keamanan'],['merchant','Workspace AGISA']];
+let workMode=ADMIN_PORTAL?'platform':'merchant',publicConfig={registrationOpen:true,announcement:''},accountRole='',authStage=defaultStage,pendingEmail='';
+document.documentElement.classList.toggle('admin-portal',ADMIN_PORTAL);
+if(ADMIN_PORTAL){document.title='KitOrder — Portal Pengelola';$('loginHeroTitle').textContent='Portal pengelola KitOrder';$('loginHeroCopy').textContent='Kelola akun, pantau pengguna, dan atur layanan KitOrder dari satu tempat.';$('loginFeatures').innerHTML='<span><i>✓</i> Manajemen pengguna dan usaha</span><span><i>✓</i> Aktivitas dan status akun</span><span><i>✓</i> Keamanan dan pengaturan sistem</span>';}
+function showAnnouncement(){if(ADMIN_PORTAL)return;const msg=String(publicConfig.announcement||'');for(const id of ['loginAnnounce','publicAnnouncement']){const e=$(id);e.textContent=msg;e.hidden=!msg;}}
+function loadPublicConfig(){if(!ADMIN_PORTAL)api('authPublicConfig').then(c=>{publicConfig=c;showAnnouncement();if(!$('login').hidden&&authStage==='email'&&!busy&&!$('authFields').querySelector('input')?.value)authSwitch('email');}).catch(()=>{});}
+
 function authSwitch(stage){
+ if(ADMIN_PORTAL!==stage.startsWith('admin'))stage=defaultStage;
  authStage=stage;
- const admin=stage.startsWith('admin');
- $('tabEmail').classList.toggle('selected',!admin);$('tabAdmin').classList.toggle('selected',admin);
- $('tabEmail').setAttribute('aria-pressed',String(!admin));$('tabAdmin').setAttribute('aria-pressed',String(admin));
  $('loginError').hidden=true;
  const title=$('loginTitle'),desc=$('loginCaption'),f=$('authFields');
  const codeField='<label>Kode OTP 6 angka<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required></label>';
  const resetFields='<label>Password baru<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Minimal 10 karakter" required></label><label>Konfirmasi password<input name="confirm" type="password" autocomplete="new-password" required></label><label>PIN pemulihan (opsional)<input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="6 angka"></label><p class="hint">Gunakan huruf dan angka untuk password. PIN baru dipakai untuk pemulihan; kosongkan jika ingin hanya menggunakan OTP email.</p>';
- if(stage==='email'){title.textContent='Masuk atau daftar';desc.textContent='Gunakan email untuk mengakses workspace usaha Anda.';f.innerHTML='<label>Alamat email<input name="email" type="email" autocomplete="email" placeholder="nama@email.com" maxlength="150" required></label><button class="btn" type="submit">Kirim kode OTP</button><p class="hint">Pendaftaran gratis; setiap email memiliki data usaha terpisah. Tidak perlu password.</p>';}
+ if(stage==='email'){title.textContent=publicConfig.registrationOpen?'Masuk atau daftar':'Masuk ke KitOrder';desc.textContent=publicConfig.registrationOpen?'Gunakan email untuk mengakses workspace usaha Anda.':'Pendaftaran baru sedang ditutup. Pengguna terdaftar tetap dapat masuk.';f.innerHTML='<label>Alamat email<input name="email" type="email" autocomplete="email" placeholder="nama@email.com" maxlength="150" required></label><button class="btn" type="submit">Kirim kode OTP</button><p class="hint">'+(publicConfig.registrationOpen?'Pendaftaran dengan email; setiap akun memiliki data usaha terpisah.':'Masukkan email akun yang sudah terdaftar.')+' Tidak perlu password.</p>';}
  else if(stage==='emailVerify'){title.textContent='Verifikasi email';desc.textContent='Kode telah dikirim ke '+pendingEmail+'.';f.innerHTML=codeField+'<label>Nama usaha (untuk pendaftar baru)<input name="businessName" maxlength="100" placeholder="Nama usaha Anda"></label><button class="btn" type="submit">Verifikasi & masuk</button><div class="auth-links"><button type="button" data-auth="email">Ganti email</button><button type="button" data-auth="emailResend">Kirim ulang OTP</button></div><p class="hint">OTP berlaku 10 menit. Cek folder spam jika belum masuk.</p>';}
  else if(stage==='admin'){title.textContent='Masuk pengelola';desc.textContent='Masuk menggunakan ID dan password pengelola.';f.innerHTML='<label>ID pengelola<input name="username" autocomplete="username" placeholder="ID admin" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Masuk</button><div class="auth-links"><button type="button" data-auth="adminOtpRequest">Lupa atau ubah password</button><button type="button" data-auth="adminPin">Pulihkan dengan PIN</button></div>';}
  else if(stage==='adminOtpRequest'){title.textContent='Pemulihan pengelola';desc.textContent='Kode pemulihan akan dikirim ke email admin yang terdaftar.';f.innerHTML='<button class="btn" type="submit">Kirim OTP ke email admin</button><div class="auth-links"><button type="button" data-auth="admin">Kembali ke login</button><button type="button" data-auth="adminPin">Gunakan PIN</button></div>';}
@@ -91,11 +100,11 @@ function authSwitch(stage){
 }
 function loginError(err){$('loginError').textContent=err.message||String(err);$('loginError').hidden=false;}
 function localLogout(){
- key='';accountRole='';sessionStorage.removeItem('ko_session');
- state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]};notified.clear();closeModal();$('app').hidden=true;$('login').hidden=false;authSwitch('email');
+ key='';accountRole='';sessionStorage.removeItem(SESSION_KEY);workMode=ADMIN_PORTAL?'platform':'merchant';
+ state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]};notified.clear();closeModal();$('app').hidden=true;$('login').hidden=false;authSwitch(defaultStage);
 }
 async function completeSession(k){
- key=k.trim();const me=await api('authMe');accountRole=me.role;await refresh();sessionStorage.setItem('ko_session',key);$('login').hidden=true;$('app').hidden=false;authSwitch('email');go('dashboard');
+ key=k.trim();const me=await api('authMe');if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');accountRole=me.role;await refresh();sessionStorage.setItem(SESSION_KEY,key);$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':'dashboard');loadPublicConfig();
 }
 async function signIn(k){if(busy)return;busy=true;loading(true,'Menghubungkan workspace...');try{await completeSession(k);}catch(err){localLogout();loginError(err);}finally{busy=false;loading(false);}}
 async function authSubmit(){
@@ -119,9 +128,20 @@ $('loginForm').addEventListener('click',async e=>{
  if(b.dataset.auth==='emailResend'){busy=true;loading(true,'Mengirim OTP...');try{await api('authEmailRequest',{email:pendingEmail});authSwitch('emailVerify');}catch(err){loginError(err);}finally{busy=false;loading(false);}}
  else authSwitch(b.dataset.auth);
 });
-authSwitch('email');
+authSwitch(defaultStage);loadPublicConfig();
 
-function go(v){view=v;$('sidebar').classList.remove('mobile-open');$('crumb').textContent=menus.find(x=>x[0]===v)?.[1]||'Workspace';$('nav').innerHTML=menus.filter(([id])=>id!=='users'||accountRole==='admin').map(([id,name])=>'<button class="'+(id===v?'active':'')+'" data-view="'+id+'">'+svg(id)+'<span>'+name+'</span>'+(id==='reminders'&&dueSoon().length?' <span class="badge red">'+dueSoon().length+'</span>':'')+'</button>').join('');render();}
+function go(v){
+ if(v==='merchant'){if(!ADMIN_PORTAL||accountRole!=='admin')return;workMode='merchant';v='dashboard';}
+ if(v.startsWith('admin')){if(!ADMIN_PORTAL||accountRole!=='admin')return;workMode='platform';}
+ const platform=ADMIN_PORTAL&&workMode==='platform';
+ const current=platform?adminMenus:ADMIN_PORTAL?[['adminhome','← Portal admin'],...menus]:menus;
+ if(!current.some(x=>x[0]===v))v=platform?'adminhome':'dashboard';
+ view=v;$('sidebar').classList.remove('mobile-open');document.body.classList.toggle('platform-mode',platform);
+ $('portalLabel').textContent=platform?'Administrasi':'Workspace';$('topNewOrder').hidden=platform;$('crumb').textContent=current.find(x=>x[0]===v)?.[1]||'Workspace';
+ $('businessName').textContent=platform?'KitOrder Administrator':state.settings.name;$('businessType').textContent=platform?'Portal pengelola':state.settings.type||'Workspace';$('avatar').textContent=platform?'K':state.settings.name.slice(0,1).toUpperCase();
+ document.documentElement.style.setProperty('--blue',platform?'#6c45bd':/^#[0-9a-f]{6}$/i.test(state.settings.color)?state.settings.color:'#2563eb');
+ $('nav').innerHTML=current.map(([id,name])=>'<button class="'+(id===v?'active':'')+'" data-view="'+id+'">'+svg(id)+'<span>'+name+'</span>'+(id==='reminders'&&dueSoon().length?' <span class="badge red">'+dueSoon().length+'</span>':'')+'</button>').join('');render();
+}
 function heading(title,sub,action=''){return '<div class="page-title"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
 function empty(title,desc){return '<div class="empty"><i>□</i><strong>'+title+'</strong>'+desc+'</div>'}
 function panel(title,body,action=''){return '<section class="panel"><div class="panel-head"><h2>'+title+'</h2>'+action+'</div>'+body+'</section>'}
@@ -130,13 +150,43 @@ function table(headers,body){return '<div class="table-wrap"><table><thead><tr>'
 function orderRows(os){return os.map(o=>'<tr><td><strong>'+esc(o.invoice)+'</strong><small>'+esc(o.customerName)+'</small></td><td>'+esc(o.items.map(i=>i.name).join(', '))+'</td><td>'+date(o.due)+'</td><td>'+statusBadge(o.status)+'</td><td class="money">'+rp(o.total)+'<br>'+payBadge(o)+'</td><td><button class="btn secondary small" data-act="detail" data-id="'+esc(o.id)+'">Detail</button></td></tr>').join('')}
 function orderTable(os){return os.length?table(['Pesanan','Produk / jasa','Deadline','Status','Total',''],orderRows(os)):empty('Belum ada pesanan','Pesanan baru akan muncul di sini.')}
 function dueCards(os){return os.length?'<div class="alert-list">'+os.map(o=>'<article class="due-card"><div class="flex between"><strong>'+esc(o.invoice)+'</strong>'+badge(Date.parse(o.due)<Date.now()?'Terlambat':'Segera',Date.parse(o.due)<Date.now()?'red':'amber')+'</div><div>'+esc(o.customerName)+'</div><small>'+date(o.due)+' · '+esc(o.pic||'Belum ada PIC')+'</small><button class="btn secondary small" data-act="detail" data-id="'+esc(o.id)+'">Lihat pesanan</button></article>').join('')+'</div>':empty('Tidak ada deadline mendesak','Pesanan yang mendekati batas waktu tampil otomatis.')}
+
+function renderPlatform(){
+ const main=$('main'),target=view;
+ if(target==='adminsecurity'){
+  main.innerHTML=heading('Keamanan','Pengaturan akses portal administrator')+panel('Pemulihan dan perubahan akses','<div class="security-panel"><p>Gunakan OTP email admin atau PIN pemulihan yang telah Anda buat untuk mengubah password. Penggantian password menutup sesi lama.</p><button class="btn" data-act="adminSecurity">Ubah password atau PIN</button><p>OTP berlaku selama 10 menit. Jangan bagikan OTP atau PIN.</p></div>');return;
+ }
+ main.innerHTML=heading(adminMenus.find(m=>m[0]===target)?.[1]||'Portal admin','Administrasi KitOrder')+panel('Memuat data','<div class="panel-body">Menghubungkan ke server...</div>');
+ api('authAdminOverview').then(data=>{
+  if(view!==target||workMode!=='platform'||accountRole!=='admin')return;
+  const owners=data.users.filter(x=>x.role==='owner'),events=data.activity||[],cfg=data.config||{};
+  const status=x=>'<span class="status-pill'+(x.active?'':' off')+'">'+(x.active?'Aktif':'Nonaktif')+'</span>';
+  const activities=es=>es.length?table(['Waktu','Email','Aktivitas','Keterangan'],es.map(x=>'<tr><td>'+esc(date(x.at))+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.detail)+'</td></tr>').join('')):empty('Belum ada aktivitas','Login dan tindakan administratif baru akan dicatat di sini.');
+  if(target==='adminhome'){
+   main.innerHTML='<div class="platform-hero"><div><h1>Dashboard pengelola</h1><p>Kelola pengguna, usaha dan layanan KitOrder.</p></div><button class="btn" data-view="merchant">Buka workspace AGISA →</button></div><div class="metrics">'+metric('Pengguna terdaftar',owners.length,'customers')+metric('Akun aktif',owners.filter(x=>x.active).length,'customers','green')+metric('Akun nonaktif',owners.filter(x=>!x.active).length,'orders','amber')+metric('Pendaftaran',cfg.registrationOpen?'Terbuka':'Ditutup','settings')+'</div>'+panel('Aktivitas terbaru',activities(events.slice(0,8)),'<button class="btn secondary small" data-view="adminactivity">Lihat semua</button>');
+  }else if(target==='adminusers'){
+   const rows=us=>us.map(x=>'<tr><td>'+esc(x.email)+'</td><td>'+esc(x.business)+'</td><td>'+status(x)+'</td><td>'+esc(date(x.lastLogin))+'</td><td><button class="btn secondary small" data-act="adminStatus" data-id="'+esc(x.id)+'" data-active="'+String(!x.active)+'">'+(x.active?'Nonaktifkan':'Aktifkan')+'</button></td></tr>').join('');
+   main.innerHTML=heading('Manajemen pengguna','Kelola akun pengguna tanpa membuka data transaksi mereka.')+panel('Pengguna ('+owners.length+')','<div class="panel-body filters"><input id="adminSearch" placeholder="Cari email atau nama usaha..."></div><div id="adminUserTable"></div>');
+   const draw=()=>{const q=$('adminSearch').value.trim().toLowerCase(),us=owners.filter(x=>(x.email+' '+x.business).toLowerCase().includes(q));$('adminUserTable').innerHTML=us.length?table(['Email','Usaha','Status','Login terakhir','Tindakan'],rows(us)):empty('Tidak ada pengguna','Pengguna yang mendaftar akan muncul di sini.');};$('adminSearch').oninput=draw;draw();
+  }else if(target==='adminbusiness'){
+   const us=data.users;
+   main.innerHTML=heading('Manajemen usaha','Daftar workspace dan identitas usaha. Transaksi tetap terisolasi.')+panel('Workspace ('+us.length+')',us.length?table(['Nama usaha','Pemilik','Jenis usaha','Status','Terdaftar'],us.map(x=>'<tr><td>'+esc(x.business)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.type)+'</td><td>'+status(x)+'</td><td>'+esc(date(x.createdAt))+'</td></tr>').join('')):empty('Belum ada usaha','Data usaha muncul setelah pendaftaran.'));
+  }else if(target==='adminactivity'){
+   main.innerHTML=heading('Aktivitas','Riwayat login berhasil, pendaftaran, dan perubahan administratif sejak v3.')+panel('Aktivitas terbaru',activities(events));
+  }else if(target==='adminannouncement'){
+   main.innerHTML=heading('Pengumuman','Tampilkan pemberitahuan pada portal dan workspace pengguna.')+panel('Pesan pengguna','<form id="adminAnnouncementForm" class="platform-form"><label>Isi pengumuman<textarea name="announcement" maxlength="1500" rows="5" placeholder="Tulis pengumuman...">'+esc(cfg.announcement||'')+'</textarea></label><p class="muted">Kosongkan untuk menyembunyikan pengumuman.</p><button class="btn" type="submit">Simpan pengumuman</button></form>');
+   $('adminAnnouncementForm').onsubmit=async e=>{e.preventDefault();e.stopPropagation();await savePlatform({announcement:e.currentTarget.elements.announcement.value});};
+  }else if(target==='adminsystem'){
+   main.innerHTML=heading('Pengaturan sistem','Konfigurasi pendaftaran KitOrder.')+panel('Pendaftaran pengguna','<form id="adminSystemForm" class="platform-form"><label class="check-row"><input type="checkbox" name="registrationOpen" '+(cfg.registrationOpen?'checked':'')+'> Izinkan pendaftaran akun baru</label><p class="muted">Jika ditutup, pengguna yang sudah terdaftar tetap dapat login melalui OTP.</p><button class="btn" type="submit">Simpan pengaturan</button></form>');
+   $('adminSystemForm').onsubmit=async e=>{e.preventDefault();e.stopPropagation();await savePlatform({registrationOpen:e.currentTarget.elements.registrationOpen.checked});};
+  }
+ }).catch(err=>{if(view===target&&workMode==='platform')main.innerHTML=heading('Permintaan gagal',esc(err.message))+'<button class="btn" data-act="refresh">Coba lagi</button>';});
+}
+async function savePlatform(data){if(busy)return;busy=true;loading(true,'Menyimpan pengaturan...');try{await api('authSaveSystem',data);toast('Pengaturan tersimpan.');renderPlatform();}catch(err){toast(err.message,true);}finally{busy=false;loading(false);}}
+
 function render(){
  const main=$('main'),os=liveOrders(),up=dueSoon();
- if(view==='users'){
-   if(accountRole!=='admin'){go('dashboard');return;}
-   main.innerHTML=heading('Pengguna terdaftar','Daftar akun dan nama usaha. Data transaksi setiap usaha tetap privat.')+panel('Akun KitOrder','<div class="panel-body" id="userList">Memuat akun...</div>');
-   api('authUsers').then(users=>{if(view!=='users'||!$('userList'))return;$('userList').innerHTML=table(['Email','Peran','Nama usaha','Terdaftar'],users.map(u=>'<tr><td>'+esc(u.email)+'</td><td>'+esc(u.role==='admin'?'Pengelola':'Pemilik usaha')+'</td><td>'+esc(u.business)+'</td><td>'+esc(date(u.createdAt))+'</td></tr>').join(''));}).catch(err=>{if(view==='users'&&$('userList'))$('userList').textContent=err.message;});
- }
+ if(ADMIN_PORTAL&&workMode==='platform'){renderPlatform();return;}
 
  if(view==='dashboard'){
    const today=new Date().toLocaleDateString('id-ID'),daily=os.filter(o=>new Date(o.createdAt).toLocaleDateString('id-ID')===today);
@@ -200,6 +250,8 @@ document.addEventListener('click',async e=>{
  if(a==='menu')$('sidebar').classList.toggle('mobile-open');
  if(a==='close')closeModal();
  if(a==='logout'){try{await api('authLogout');}catch(_){}localLogout();}
+ if(a==='adminStatus'&&ADMIN_PORTAL&&accountRole==='admin'&&!busy){const active=b.dataset.active==='true';if(!confirm(active?'Aktifkan akun pengguna ini?':'Nonaktifkan akun ini dan hentikan sesi aktifnya?'))return;busy=true;loading(true,'Menyimpan status...');try{await api('authSetUserStatus',{id:id,active:active});toast('Status akun diperbarui.');renderPlatform();}catch(err){toast(err.message,true);}finally{busy=false;loading(false);}return;}
+ if(a==='adminSecurity'&&ADMIN_PORTAL&&accountRole==='admin'){if(!confirm('Keluar dari sesi dan atur ulang password atau PIN?'))return;try{await api('authLogout');}catch(_){}localLogout();authSwitch('adminOtpRequest');return;}
  if(a==='refresh'&&!busy){loading(true);try{await refresh();go(view);toast('Data diperbarui.');}catch(err){toast(err.message,true);}finally{loading(false);}}
  if(a==='customer'||a==='product')editData(a,id);
  if(a==='detail')detail(id);
@@ -214,7 +266,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 setInterval(remind,60000);
-const saved=sessionStorage.getItem('ko_session');if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem('ko_session');
+const saved=sessionStorage.getItem(SESSION_KEY);if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem(SESSION_KEY);
 </script>
 </body>
 </html>
