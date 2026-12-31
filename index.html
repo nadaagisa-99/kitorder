@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="referrer" content="no-referrer">
 <title>KitOrder — Manajemen Pesanan</title>
 <style>
@@ -35,7 +36,7 @@
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
     <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 4.1</small>
+    <small style="color:#b7c7de">KitOrder · Versi 4.2</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
@@ -52,7 +53,7 @@
     <div class="sidebar-head"><div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><button class="sidebar-close" data-act="menuClose" aria-label="Tutup sidebar" title="Tutup sidebar">×</button></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <div class="workspace-tools" id="workspaceTools" hidden><select id="workspaceSelect" aria-label="Pilih usaha"></select><button class="btn secondary small" id="alarmToggleSide" data-act="alarmToggle">🔕 Aktifkan alarm</button></div><nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v4.1</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v4.2</footer>
   </aside>
   <section><header class="top"><div class="flex"><button id="sidebarToggle" class="btn secondary small mobile-menu" data-act="menu" aria-controls="sidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex"><span class="online"><span class="dot"></span>Terhubung</span><button class="btn secondary small" data-act="refresh">↻ Muat ulang</button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section>
@@ -159,11 +160,11 @@ function authSwitch(stage){
 }
 function loginError(err){$('loginError').textContent=err.message||String(err);$('loginError').hidden=false;}
 function localLogout(){
- key='';accountRole='';workspaceId='';workspaces=[];resetAlarm();sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY+'_workspace');workMode=ADMIN_PORTAL?'platform':'merchant';
+ key='';accountRole='';workspaceId='';workspaces=[];backgroundEnabled=false;resetAlarm();sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY+'_workspace');workMode=ADMIN_PORTAL?'platform':'merchant';
  state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]};notified.clear();closeModal();closeMobileSidebar();$('app').hidden=true;$('login').hidden=false;authSwitch(defaultStage);
 }
 async function completeSession(k){
- key=k.trim();const me=await api('authMe');if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');accountRole=me.role;workspaces=Array.isArray(me.workspaces)?me.workspaces:await api('authWorkspaceList');selectWorkspaceDefault(sessionStorage.getItem(SESSION_KEY+'_workspace'));await refresh();sessionStorage.setItem(SESSION_KEY,key);$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':workspaceId?'dashboard':'workspaces');loadPublicConfig();
+ key=k.trim();const me=await api('authMe');if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');accountRole=me.role;workspaces=Array.isArray(me.workspaces)?me.workspaces:await api('authWorkspaceList');selectWorkspaceDefault(sessionStorage.getItem(SESSION_KEY+'_workspace'));await refresh();sessionStorage.setItem(SESSION_KEY,key);$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':workspaceId?'dashboard':'workspaces');loadPublicConfig();refreshBackgroundStatus();
 }
 async function signIn(k){if(busy)return;busy=true;loading(true,'Menghubungkan workspace...');try{await completeSession(k);}catch(err){localLogout();loginError(err);}finally{busy=false;loading(false);}}
 async function authSubmit(){
@@ -328,7 +329,48 @@ function checkAlarm(){
  panel.hidden=false;if(t-alarmLastBeep>=5000){beepAlarm();alarmLastBeep=t;}
 }
 function acknowledgeAlarm(snooze){const until=snooze?Date.now()+5*60000:Number.MAX_SAFE_INTEGER;alarmDue.forEach(a=>alarmAck[alarmKey(a)]=until);saveAlarmAck();hideAlarm();toast(snooze?'Alarm ditunda 5 menit.':'Alarm dihentikan untuk deadline ini.');}
-function renderAlarmCard(){return '<div class="alarm-card"><div><h2>Alarm pengerjaan '+(alarmEnabled?'aktif':'nonaktif')+'</h2><p>Alarm berbunyi untuk semua usaha di akun ini saat tab KitOrder terbuka. Aktifkan kembali setelah membuka ulang halaman.</p></div><div class="flex"><button class="btn '+(alarmEnabled?'secondary alarm-on':'')+'" data-act="alarmToggle">'+(alarmEnabled?'Matikan alarm':'Aktifkan alarm suara')+'</button><button class="btn secondary" data-act="alarmTest">Tes suara</button><button class="btn secondary" data-act="notify">Notifikasi browser</button></div></div>';}
+let backgroundEnabled=false,backgroundBusy=false;
+function bgSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+function bgUI(){if(!$('app').hidden&&view==='reminders'&&workspaceId)render();}
+async function bgSubscription(){const reg=await navigator.serviceWorker.getRegistration('/');return reg?await reg.pushManager.getSubscription():null;}
+async function refreshBackgroundStatus(){
+ backgroundEnabled=false;if(ADMIN_PORTAL||!bgSupported()||!key)return;const session=key;
+ try{const sub=await bgSubscription();if(sub){const r=await api('authPushStatus',{endpoint:sub.endpoint});if(session===key)backgroundEnabled=r.enabled===true;}}catch(_){}
+ if(session===key)bgUI();
+}
+function keyBytes(s){const raw=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(raw,c=>c.charCodeAt(0));}
+async function toggleBackground(){
+ if(backgroundBusy)return;if(!bgSupported()){toast('Browser belum mendukung push. Di iPhone tambahkan KitOrder ke Layar Utama lalu buka dari ikon.',true);return;}
+ backgroundBusy=true;let created=null;
+ try{
+  if(backgroundEnabled){
+   const sub=await bgSubscription();if(sub){await api('authPushRemove',{endpoint:sub.endpoint});await sub.unsubscribe();}
+   backgroundEnabled=false;toast('Pengingat latar belakang dinonaktifkan pada perangkat ini.');return;
+  }
+  const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Izin notifikasi belum diberikan. Aktifkan melalui pengaturan browser/perangkat.');
+  await navigator.serviceWorker.register('/sw.js',{scope:'/'});
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Penerima notifikasi belum siap. Muat ulang dan coba lagi.')),15000))]);
+  const r=await fetch('/api/push',{cache:'no-store'});if(!r.ok)throw Error('Layanan push belum tersedia.');const config=await r.json();if(!config.publicKey)throw Error('Konfigurasi push belum tersedia.');
+  const bytes=keyBytes(config.publicKey);let sub=await reg.pushManager.getSubscription();
+  if(sub&&sub.options?.applicationServerKey){const old=new Uint8Array(sub.options.applicationServerKey);if(old.length!==bytes.length||old.some((v,i)=>v!==bytes[i])){await sub.unsubscribe();sub=null;}}
+  if(!sub){sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});created=sub;}
+  await api('authPushSave',{subscription:sub.toJSON()});backgroundEnabled=true;created=null;toast('Pengingat latar belakang aktif pada perangkat ini, termasuk saat KitOrder ditutup.');
+ }catch(err){if(created)try{await created.unsubscribe()}catch(_){}toast(err.message,true);}finally{backgroundBusy=false;bgUI();}
+}
+async function testBackground(){
+ if(backgroundBusy||!backgroundEnabled)return;backgroundBusy=true;
+ try{const sub=await bgSubscription();if(!sub)throw Error('Aktifkan ulang pengingat latar belakang.');await api('authPushTest',{endpoint:sub.endpoint});toast('Tes dikirim. Periksa pusat notifikasi perangkat.');}
+ catch(err){toast(err.message,true);}finally{backgroundBusy=false;bgUI();}
+}
+async function stopBackgroundOnLogout(){
+ if(ADMIN_PORTAL||!bgSupported()||!key)return;
+ try{const sub=await bgSubscription();if(!sub)return;const status=await api('authPushStatus',{endpoint:sub.endpoint});if(status.enabled){await api('authPushRemove',{endpoint:sub.endpoint});await sub.unsubscribe();}}catch(_){}finally{backgroundEnabled=false;}
+}
+function renderBackgroundCard(){
+ if(ADMIN_PORTAL)return '';
+ return '<div class="alarm-card"><div><h2>Pengingat saat aplikasi ditutup '+(backgroundEnabled?'• Aktif':'')+'</h2><p>Notifikasi perangkat untuk seluruh usaha di akun ini. Server memeriksa deadline setiap 5 menit. Bunyi mengikuti pengaturan perangkat; koneksi internet dan izin notifikasi diperlukan.</p></div><div class="flex"><button class="btn '+(backgroundEnabled?'secondary alarm-on':'')+'" data-act="backgroundToggle">'+(backgroundEnabled?'Nonaktifkan pengingat':'Aktifkan pengingat latar belakang')+'</button>'+(backgroundEnabled?'<button class="btn secondary" data-act="backgroundTest">Tes notifikasi</button>':'')+'</div></div>';
+}
+function renderAlarmCard(){return renderBackgroundCard()+'<div class="alarm-card"><div><h2>Alarm suara saat tab terbuka '+(alarmEnabled?'• Aktif':'')+'</h2><p>Alarm suara berulang untuk semua usaha selama tab KitOrder terbuka. Aktifkan kembali setelah membuka ulang halaman.</p></div><div class="flex"><button class="btn '+(alarmEnabled?'secondary alarm-on':'')+'" data-act="alarmToggle">'+(alarmEnabled?'Matikan alarm':'Aktifkan alarm suara')+'</button><button class="btn secondary" data-act="alarmTest">Tes suara</button></div></div>';}
 
 function field(label,name,value='',type='text',required=false){return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(value??'')+'" '+(required?'required':'')+(type==='number'?' min="0" step="any"':'')+'></label>'}
 function area(label,name,value=''){return '<label class="wide">'+label+'<textarea name="'+name+'">'+esc(value??'')+'</textarea></label>'}
@@ -362,7 +404,9 @@ document.addEventListener('click',async e=>{
  if(a==='menu'){toggleSidebar();return;}
  if(a==='menuClose'){closeSidebar();return;}
  if(a==='close')closeModal();
- if(a==='logout'){try{await api('authLogout');}catch(_){}localLogout();}
+ if(a==='logout'){await stopBackgroundOnLogout();try{await api('authLogout');}catch(_){}localLogout();}
+ if(a==='backgroundToggle'){await toggleBackground();return;}
+ if(a==='backgroundTest'){await testBackground();return;}
  if(a==='alarmToggle'){await toggleAlarm();return;}
  if(a==='alarmTest'){await testAlarm();return;}
  if(a==='alarmDismiss'||a==='alarmSnooze'){acknowledgeAlarm(a==='alarmSnooze');return;}
