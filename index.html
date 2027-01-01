@@ -64,6 +64,8 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
 @media(min-width:701px) and (max-width:960px){.form-grid{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}.order-form .item-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.item-row label:first-child{grid-column:1/-1}.item-row button{max-width:65px}}
 .loader-skeleton{width:min(560px,calc(100vw - 34px));margin-bottom:20px}.loader-skeleton .panel{padding:14px}.loader-skeleton .metrics{margin-bottom:10px}.loader-skeleton .metric{min-height:90px}
 
+
+.remember-field{display:flex;align-items:center;gap:9px;font-size:13px}.remember-field input{width:18px;min-height:18px;height:18px;flex:none}.trash-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.trash-card>div{min-width:0;overflow-wrap:anywhere}.trash-card small{display:block}.trash-card .btn{flex:none}@media(max-width:700px){.trash-card .btn{width:100%;min-height:44px}.remember-field{min-height:44px}}
 </style>
 </head>
 <body>
@@ -72,7 +74,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
     <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 5.0</small>
+    <small style="color:#b7c7de">KitOrder · Versi 5.1</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
@@ -89,7 +91,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="sidebar-head"><div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><button class="sidebar-close" data-act="menuClose" aria-label="Tutup sidebar" title="Tutup sidebar">×</button></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <div class="workspace-tools" id="workspaceTools" hidden><select id="workspaceSelect" aria-label="Pilih usaha"></select><button class="btn secondary small" id="alarmToggleSide" data-act="alarmToggle">🔕 Aktifkan alarm</button></div><nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.0</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.1</footer>
   </aside>
   <section><header class="top"><div class="flex"><button id="sidebarToggle" class="btn secondary small mobile-menu" data-act="menu" aria-controls="sidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex top-actions"><span class="online" id="connectionStatus" role="status"><span class="dot"></span><span>Terhubung</span></span><button class="btn secondary small theme-toggle" data-act="theme" id="themeToggle" title="Mode gelap" aria-label="Aktifkan mode gelap">☾</button><button class="btn secondary small install-top" id="installTop" data-act="install" hidden>Pasang</button><button class="btn secondary small" data-act="refresh" aria-label="Muat ulang" title="Muat ulang">↻ <span class="refresh-label">Muat ulang</span></button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section><nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama"></nav>
@@ -107,7 +109,7 @@ const date=x=>wibIso(x)?new Date(x).toLocaleDateString('id-ID',{dateStyle:'mediu
 const statuses=['Baru','Konfirmasi','Proses','Siap','Selesai','Batal'];
 const icons={dashboard:'<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/>',new:'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/>',orders:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',reminders:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',invoices:'<path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM8 8h8m-8 4h8m-8 4h4"/>',customers:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2m5-2a6 6 0 0 0-3-5m-2-9a3 3 0 0 1 0 6"/>',products:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/>',payments:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-14 6h4"/>',whatsapp:'<path d="M4 21l1-4a9 9 0 1 1 3 3zM9 8c-2 3 4 8 7 6"/>',reports:'<path d="M3 3v18h18M8 16v-5m5 5V7m5 9V4"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2 2m8.8 8.8 2 2m0-12.8-2 2m-8.8 8.8-2 2"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[k]||icons.orders)+'</svg>';
-const menus=[['workspaces','Kelola usaha'],['dashboard','Dashboard'],['new','Transaksi baru'],['orders','Pesanan'],['calendar','Kalender'],['reminders','Pengingat'],['invoices','Invoice & nota'],['customers','Pelanggan'],['products','Produk & jasa'],['payments','Pembayaran'],['whatsapp','WhatsApp'],['reports','Laporan'],['settings','Pengaturan']];
+const menus=[['workspaces','Kelola usaha'],['dashboard','Dashboard'],['new','Transaksi baru'],['orders','Pesanan'],['calendar','Kalender'],['reminders','Pengingat'],['invoices','Invoice & nota'],['customers','Pelanggan'],['products','Produk & jasa'],['payments','Pembayaran'],['whatsapp','WhatsApp'],['reports','Laporan'],['trash','Sampah'],['settings','Pengaturan']];
 let key='', state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]},view='dashboard', month=new Date(), toastTimer, notified=new Set(), busy=false;
 // V5 performance and UI helpers. Transaction/cache data remain in memory only.
 const READ_TTL=20000, reads=new Map(), inflightReads=new Map();
@@ -206,7 +208,7 @@ function loading(on,txt='Memuat data...'){
 async function api(action,data={},force=false){
  const cacheable=action==='list'||action==='authAdminOverview';
  if(!cacheable){
-  if(['saveOrder','updateOrder','addPayment','saveCustomer','saveProduct','saveSettings','authWorkspaceCreate','authWorkspacePurge','authWorkspaceArchive','authWorkspaceRestore','authSaveSystem','authSetUserStatus'].includes(action))clearReads();
+  if(['saveOrder','editOrder','archiveRecord','restoreRecord','updateOrder','addPayment','saveCustomer','saveProduct','saveSettings','authWorkspaceCreate','authWorkspacePurge','authWorkspaceArchive','authWorkspaceRestore','authSaveSystem','authSetUserStatus'].includes(action))clearReads();
   return apiNetwork(action,data);
  }
  const id=readIdentity(action),entry=reads.get(id),epoch=readEpoch;
@@ -217,7 +219,7 @@ async function api(action,data={},force=false){
 }
 async function apiNetwork(action,data={}){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);
-  try{const res=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',redirect:'follow',cache:'no-store',body:JSON.stringify({action,key,tenant:workspaceId,data}),signal:controller.signal});if(!res.ok)throw Error('Server merespons '+res.status+'.');const raw=await res.text();let result;try{result=JSON.parse(raw)}catch{throw Error('API belum memberi respons JSON. Periksa deployment Google Apps Script.');}if(!result.ok)throw Error(result.error||'Permintaan gagal.');return result.data;}
+  try{const res=await fetch(COOKIE_AUTH?'/api/session':API,{method:'POST',headers:{'Content-Type':COOKIE_AUTH?'application/json':'text/plain;charset=UTF-8'},credentials:COOKIE_AUTH?'same-origin':'omit',redirect:'follow',cache:'no-store',body:JSON.stringify({action,...(!COOKIE_AUTH?{key}:{}),tenant:workspaceId,data}),signal:controller.signal});if(!res.ok)throw Error('Server merespons '+res.status+'.');const raw=await res.text();let result;try{result=JSON.parse(raw)}catch{throw Error('API belum memberi respons JSON. Periksa deployment Google Apps Script.');}if(!result.ok)throw Error(result.error||'Permintaan gagal.');return result.data;}
   catch(err){if(err.name==='AbortError')throw Error('Server belum merespons. Coba lagi.');if(err instanceof TypeError)throw Error('Tidak dapat menghubungi API. Periksa koneksi atau deployment Google Apps Script.');throw err;}
   finally{clearTimeout(timer);}
 }
@@ -235,7 +237,8 @@ function applyWorkspaceState(next){
 
 const ADMIN_PORTAL=/\/admin\/?$/.test(location.pathname);
 const SESSION_KEY=ADMIN_PORTAL?'ko_admin_session':'ko_user_session';
-const defaultStage=ADMIN_PORTAL?'admin':'email';
+const COOKIE_AUTH=!ADMIN_PORTAL&&!location.hostname.endsWith('github.io');
+const defaultStage=ADMIN_PORTAL?'admin':'ownerLogin';
 const adminMenus=[['adminhome','Dashboard admin'],['adminusers','Manajemen pengguna'],['adminbusiness','Manajemen usaha'],['adminactivity','Aktivitas'],['adminannouncement','Pengumuman'],['adminsystem','Pengaturan sistem'],['adminsecurity','Keamanan'],['merchant','Workspace usaha']];
 
 let workspaceId='',workspaces=[];
@@ -281,8 +284,19 @@ let workMode=ADMIN_PORTAL?'platform':'merchant',publicConfig={registrationOpen:t
 document.documentElement.classList.toggle('admin-portal',ADMIN_PORTAL);
 if(ADMIN_PORTAL){document.title='KitOrder — Portal Pengelola';$('loginHeroTitle').textContent='Portal pengelola KitOrder';$('loginHeroCopy').textContent='Kelola akun, pantau pengguna, dan atur layanan KitOrder dari satu tempat.';$('loginFeatures').innerHTML='<span><i>✓</i> Manajemen pengguna dan usaha</span><span><i>✓</i> Aktivitas dan status akun</span><span><i>✓</i> Keamanan dan pengaturan sistem</span>';}
 function showAnnouncement(){if(ADMIN_PORTAL)return;const msg=String(publicConfig.announcement||'');for(const id of ['loginAnnounce','publicAnnouncement']){const e=$(id);e.textContent=msg;e.hidden=!msg;}}
-function loadPublicConfig(){if(!ADMIN_PORTAL)api('authPublicConfig').then(c=>{publicConfig=c;showAnnouncement();if(!$('login').hidden&&authStage==='email'&&!busy&&!$('authFields').querySelector('input')?.value)authSwitch('email');}).catch(()=>{});}
+function loadPublicConfig(){if(!ADMIN_PORTAL)api('authPublicConfig').then(c=>{publicConfig=c;showAnnouncement();if(!$('login').hidden&&authStage==='ownerLogin'&&!busy&&!$('authFields').querySelector('input')?.value)authSwitch('ownerLogin');}).catch(()=>{});}
 
+function rememberField(){
+ return COOKIE_AUTH?'<label class="remember-field"><input type="checkbox" name="remember" checked> Ingat login selama 30 hari di perangkat ini</label>':'<p class="hint">Untuk ingat login 30 hari, buka <a href="https://kitorder.pages.dev">kitorder.pages.dev</a>.</p>';
+}
+function randomSalt(){return [...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');}
+async function passwordProof(password,salt){
+ if(!window.crypto?.subtle||!(/^[a-f0-9]{32}$/.test(salt)))throw Error('Browser tidak mendukung verifikasi password aman.');
+ const enc=new TextEncoder(),material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+ const bytes=Uint8Array.from(salt.match(/../g),x=>parseInt(x,16));
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes,iterations:600000,hash:'SHA-256'},material,256);
+ return [...new Uint8Array(bits)].map(n=>n.toString(16).padStart(2,'0')).join('');
+}
 function authSwitch(stage){
  if(ADMIN_PORTAL!==stage.startsWith('admin'))stage=defaultStage;
  authStage=stage;
@@ -290,8 +304,18 @@ function authSwitch(stage){
  const title=$('loginTitle'),desc=$('loginCaption'),f=$('authFields');
  const codeField='<label>Kode OTP 6 angka<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required></label>';
  const resetFields='<label>Password baru<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Minimal 10 karakter" required></label><label>Konfirmasi password<input name="confirm" type="password" autocomplete="new-password" required></label><label>PIN pemulihan (opsional)<input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="6 angka"></label><p class="hint">Gunakan huruf dan angka untuk password. PIN baru dipakai untuk pemulihan; kosongkan jika ingin hanya menggunakan OTP email.</p>';
- if(stage==='email'){title.textContent=publicConfig.registrationOpen?'Masuk atau daftar':'Masuk ke KitOrder';desc.textContent=publicConfig.registrationOpen?'Gunakan email untuk mengakses workspace usaha Anda.':'Pendaftaran baru sedang ditutup. Pengguna terdaftar tetap dapat masuk.';f.innerHTML='<label>Alamat email<input name="email" type="email" autocomplete="email" placeholder="nama@email.com" maxlength="150" required></label><button class="btn" type="submit">Kirim kode OTP</button><p class="hint">'+(publicConfig.registrationOpen?'Pendaftaran dengan email; setiap akun memiliki data usaha terpisah.':'Masukkan email akun yang sudah terdaftar.')+' Tidak perlu password.</p>';}
- else if(stage==='emailVerify'){title.textContent='Verifikasi email';desc.textContent='Kode telah dikirim ke '+pendingEmail+'.';f.innerHTML=codeField+'<label>Nama usaha (untuk pendaftar baru)<input name="businessName" maxlength="100" placeholder="Nama usaha Anda"></label><button class="btn" type="submit">Verifikasi & masuk</button><div class="auth-links"><button type="button" data-auth="email">Ganti email</button><button type="button" data-auth="emailResend">Kirim ulang OTP</button></div><p class="hint">OTP berlaku 10 menit. Cek folder spam jika belum masuk.</p>';}
+ if(stage==='ownerLogin'){
+  title.textContent='Masuk ke KitOrder';desc.textContent='Kelola usaha dengan ID dan password Anda.';
+  f.innerHTML='<label>ID pengguna<input name="username" autocomplete="username" autocapitalize="none" maxlength="32" placeholder="ID pengguna" required></label><label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Password" required></label>'+rememberField()+'<button class="btn" type="submit">Masuk</button><div class="auth-links"><button type="button" data-auth="ownerRequest">Buat ID / migrasi akun lama</button><button type="button" data-auth="ownerRequest">Lupa ID atau password?</button></div><p class="hint">OTP email hanya digunakan untuk pendaftaran, migrasi, dan pemulihan akun.</p>';
+ }
+ else if(stage==='ownerRequest'){
+  title.textContent='Atur atau pulihkan akun';desc.textContent='Verifikasi alamat email yang terdaftar. Workspace dan transaksi akun lama tetap dipertahankan.';
+  f.innerHTML='<label>Alamat email<input name="email" type="email" autocomplete="email" maxlength="150" placeholder="nama@email.com" required></label><button class="btn" type="submit">Kirim OTP email</button><div class="auth-links"><button type="button" data-auth="ownerLogin">Kembali ke login</button></div><p class="hint">'+(publicConfig.registrationOpen?'Pengguna baru dapat mendaftar.':'Pendaftaran baru sedang ditutup.')+'</p>';
+ }
+ else if(stage==='ownerVerify'){
+  title.textContent='Buat ID dan password';desc.textContent='Verifikasi email '+pendingEmail+' lalu tentukan ID login.';
+  f.innerHTML=codeField+'<label>ID pengguna<input name="username" autocomplete="username" autocapitalize="none" minlength="3" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,31}" placeholder="Contoh: agisakenari" required></label><label>Nama usaha (hanya akun baru)<input name="businessName" maxlength="100" placeholder="Nama usaha"></label><label>Password baru<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="Minimal 10 karakter" required></label><label>Konfirmasi password<input name="confirm" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>'+rememberField()+'<button class="btn" type="submit">Verifikasi & simpan ID</button><div class="auth-links"><button type="button" data-auth="ownerRequest">Ganti email</button><button type="button" data-auth="ownerResend">Kirim ulang OTP</button></div><p class="hint">Gunakan minimal 10 karakter, huruf dan angka. OTP berlaku 10 menit. Mengatur kembali ID/password menutup sesi lama.</p>';
+ }
  else if(stage==='admin'){title.textContent='Masuk pengelola';desc.textContent='Masuk menggunakan ID dan password pengelola.';f.innerHTML='<label>ID pengelola<input name="username" autocomplete="username" placeholder="ID admin" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Masuk</button><div class="auth-links"><button type="button" data-auth="adminOtpRequest">Lupa atau ubah password</button><button type="button" data-auth="adminPin">Pulihkan dengan PIN</button></div>';}
  else if(stage==='adminOtpRequest'){title.textContent='Pemulihan pengelola';desc.textContent='Kode pemulihan akan dikirim ke email admin yang terdaftar.';f.innerHTML='<button class="btn" type="submit">Kirim OTP ke email admin</button><div class="auth-links"><button type="button" data-auth="admin">Kembali ke login</button><button type="button" data-auth="adminPin">Gunakan PIN</button></div>';}
  else if(stage==='adminOtp'){title.textContent='Atur ulang password';desc.textContent='Verifikasi email admin, lalu buat password baru.';f.innerHTML=codeField+resetFields+'<button class="btn" type="submit">Verifikasi & simpan</button><div class="auth-links"><button type="button" data-auth="adminOtpRequest">Kirim ulang OTP</button><button type="button" data-auth="admin">Kembali</button></div>';}
@@ -303,16 +327,31 @@ function localLogout(){
  state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]};notified.clear();closeModal();closeMobileSidebar();$('app').hidden=true;$('login').hidden=false;authSwitch(defaultStage);
 }
 async function completeSession(k){
- clearReads();listControls.clear();key=k.trim();const me=await api('authMe');if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');accountRole=me.role;workspaces=Array.isArray(me.workspaces)?me.workspaces:await api('authWorkspaceList');selectWorkspaceDefault(sessionStorage.getItem(SESSION_KEY+'_workspace'));await refresh();sessionStorage.setItem(SESSION_KEY,key);$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':workspaceId?'dashboard':'workspaces');loadPublicConfig();refreshBackgroundStatus();
+ clearReads();listControls.clear();key=k.trim();const me=await api('authMe');if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');accountRole=me.role;workspaces=Array.isArray(me.workspaces)?me.workspaces:await api('authWorkspaceList');selectWorkspaceDefault(sessionStorage.getItem(SESSION_KEY+'_workspace'));await refresh();if(!COOKIE_AUTH)sessionStorage.setItem(SESSION_KEY,key);else sessionStorage.removeItem(SESSION_KEY);$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':workspaceId?'dashboard':'workspaces');loadPublicConfig();refreshBackgroundStatus();
 }
-async function signIn(k){if(busy)return;busy=true;loading(true,'Menghubungkan workspace...');try{await completeSession(k);}catch(err){localLogout();loginError(err);}finally{busy=false;loading(false);}}
+async function signIn(k,silent=false){if(busy)return;busy=true;if(!silent)loading(true,'Menghubungkan workspace...');try{await completeSession(k);}catch(err){localLogout();if(!silent)loginError(err);}finally{busy=false;loading(false);}}
 async function authSubmit(){
  if(busy)return;const form=$('loginForm');if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form));$('loginError').hidden=true;
  busy=true;loading(true,'Memproses verifikasi...');
  try{
   let result;
-  if(authStage==='email'){pendingEmail=String(d.email||'').trim().toLowerCase();await api('authEmailRequest',{email:pendingEmail});authSwitch('emailVerify');}
-  else if(authStage==='emailVerify'){result=await api('authEmailVerify',{email:pendingEmail,code:d.code,businessName:d.businessName});await completeSession(result.key);}
+  if(authStage==='ownerLogin'){
+   const username=String(d.username||'').trim().toLowerCase(),config=await api('authOwnerSalt',{username});
+   if(config.iterations!==600000)throw Error('Versi autentikasi belum sesuai. Muat ulang.');
+   const proof=await passwordProof(d.password,config.salt);
+   result=await api('authOwnerLogin',{username,proof,remember:COOKIE_AUTH&&d.remember==='on'});
+   await completeSession(COOKIE_AUTH?'cookie':result.key);
+  }
+  else if(authStage==='ownerRequest'){
+   pendingEmail=String(d.email||'').trim().toLowerCase();await api('authOwnerRequest',{email:pendingEmail});authSwitch('ownerVerify');
+  }
+  else if(authStage==='ownerVerify'){
+   if(d.password!==d.confirm)throw Error('Konfirmasi password tidak cocok.');
+   if(!/[a-zA-Z]/.test(d.password)||!/[0-9]/.test(d.password)||d.password.length<10)throw Error('Gunakan minimal 10 karakter, huruf dan angka.');
+   const salt=randomSalt(),proof=await passwordProof(d.password,salt);
+   result=await api('authOwnerSet',{email:pendingEmail,username:String(d.username||'').trim().toLowerCase(),code:d.code,businessName:d.businessName,salt,proof,remember:COOKIE_AUTH&&d.remember==='on'});
+   await completeSession(COOKIE_AUTH?'cookie':result.key);
+  }
   else if(authStage==='admin'){result=await api('authAdminLogin',d);if(result.needsReset)authSwitch('adminOtp');else await completeSession(result.key);}
   else if(authStage==='adminOtpRequest'){await api('authAdminOtp');authSwitch('adminOtp');}
   else if(authStage==='adminOtp'||authStage==='adminPin'){
@@ -324,7 +363,7 @@ async function authSubmit(){
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();authSubmit();});
 $('loginForm').addEventListener('click',async e=>{
  const b=e.target.closest('[data-auth]');if(!b||busy)return;
- if(b.dataset.auth==='emailResend'){busy=true;loading(true,'Mengirim OTP...');try{await api('authEmailRequest',{email:pendingEmail});authSwitch('emailVerify');}catch(err){loginError(err);}finally{busy=false;loading(false);}}
+ if(b.dataset.auth==='ownerResend'){busy=true;loading(true,'Mengirim OTP...');try{await api('authOwnerRequest',{email:pendingEmail});authSwitch('ownerVerify');}catch(err){loginError(err);}finally{busy=false;loading(false);}}
  else authSwitch(b.dataset.auth);
 });
 authSwitch(defaultStage);loadPublicConfig();
@@ -399,10 +438,31 @@ function renderPlatform(){
 }
 async function savePlatform(data){if(busy)return;busy=true;loading(true,'Menyimpan pengaturan...');try{await api('authSaveSystem',data);toast('Pengaturan tersimpan.');renderPlatform();}catch(err){toast(err.message,true);}finally{busy=false;loading(false);}}
 
+const trashLabels={orders:'Pesanan',customers:'Pelanggan',products:'Produk & jasa'};
+function getActiveRecord(kind,id){return (state[kind]||[]).find(x=>x.id===id);}
+function confirmArchive(kind,id){
+ const x=getActiveRecord(kind,id);if(!x){toast('Data tidak ditemukan.',true);return;}
+ const label=kind==='orders'?x.invoice:x.name;
+ const warning=kind==='orders'?'Pesanan ini akan dikeluarkan dari omzet, piutang, kalender, dan pengingat aktif. Pembayaran yang telah dicatat tetap tersimpan di riwayat pesanan; tindakan ini bukan pengembalian uang.':kind==='customers'?'Pelanggan tidak muncul pada transaksi baru. Pesanan dan invoice lama tetap utuh.':'Produk atau jasa tidak muncul di katalog baru. Item pada transaksi lama tetap utuh.';
+ showModal('Pindahkan ke Sampah','<div class="stack"><p><strong>'+esc(label)+'</strong></p><div class="notice">'+warning+'</div><p class="muted">Anda dapat memulihkannya melalui menu Sampah.</p><div class="flex"><button class="btn danger" data-act="archiveConfirm" data-kind="'+kind+'" data-id="'+esc(id)+'">Pindahkan ke Sampah</button><button class="btn secondary" data-act="close">Batal</button></div></div>');
+}
+function renderTrash(){
+ const main=$('main'),token=key,tenant=workspaceId;
+ main.innerHTML=heading('Sampah','Pulihkan data yang tidak sengaja dihapus.')+skeletonMarkup(2);
+ api('listTrash').then(data=>{
+  if(token!==key||tenant!==workspaceId||view!=='trash')return;
+  const sections=Object.keys(trashLabels).map(kind=>{
+   const rows=(data[kind]||[]).slice().sort((a,b)=>String(b.archivedAt).localeCompare(String(a.archivedAt)));
+   return panel(trashLabels[kind]+' ('+rows.length+')','<div class="panel-body stack">'+(rows.length?rows.map(x=>'<article class="due-card trash-card"><div><strong>'+esc(kind==='orders'?x.invoice:x.name)+'</strong><small>'+esc(kind==='orders'?(x.customerName+' · '+rp(x.total)):kind==='customers'?(x.phone||'Tanpa telepon'):rp(x.price))+'</small><small>Dihapus '+esc(date(x.archivedAt))+'</small></div><button class="btn secondary small" data-act="restoreRecord" data-kind="'+kind+'" data-id="'+esc(x.id)+'">Pulihkan</button></article>').join(''):empty('Kosong','Tidak ada data yang dihapus.'))+'</div>');
+  }).join('');
+  main.innerHTML=heading('Sampah','Data di sini tidak dihitung dalam laporan aktif. Pulihkan kapan saja.')+'<div class="stack">'+sections+'</div>';
+ }).catch(err=>{if(token===key&&tenant===workspaceId&&view==='trash')main.innerHTML=heading('Sampah',esc(err.message))+'<button class="btn" data-act="reloadTrash">Coba lagi</button>';});
+}
 function render(){
  const main=$('main'),os=liveOrders(),up=dueSoon();
  if(ADMIN_PORTAL&&workMode==='platform'){renderPlatform();return;}
  if(view==='workspaces'||!workspaceId){renderWorkspaces();return;}
+ if(view==='trash'){renderTrash();return;}
 
  if(view==='dashboard'){
    const today=wibIso(new Date().toISOString()).slice(0,10),daily=os.filter(o=>wibIso(o.createdAt).slice(0,10)===today);
@@ -426,7 +486,7 @@ function render(){
  }
  if(view==='reports'){
    const months=[...new Set(os.map(o=>o.createdAt.slice(0,7)))].sort().reverse(),sums=months.map(m=>{let list=os.filter(o=>o.createdAt.startsWith(m));return '<tr><td>'+esc(m)+'</td><td>'+list.length+'</td><td class="money">'+rp(list.reduce((s,o)=>s+o.total,0))+'</td><td class="money">'+rp(list.reduce((s,o)=>s+o.paid,0))+'</td><td class="money">'+rp(list.reduce((s,o)=>s+o.balance,0))+'</td></tr>'}).join('');
-   main.innerHTML=heading('Laporan','Rekap penjualan dan pembayaran, tidak termasuk pesanan batal.','<button class="btn secondary" data-act="csv">Unduh CSV</button>')+'<div class="metrics">'+metric('Total penjualan',rp(os.reduce((s,o)=>s+o.total,0)),'reports')+metric('Pembayaran tercatat',rp(os.reduce((s,o)=>s+o.paid,0)),'payments','green')+metric('Piutang',rp(os.reduce((s,o)=>s+o.balance,0)),'invoices','amber')+metric('Jumlah order',os.length,'orders')+'</div>'+panel('Rekap bulanan',sums?table(['Bulan order','Jumlah','Total order','Terbayar','Piutang'],sums):empty('Belum ada laporan','Laporan dibuat otomatis dari pesanan.'));
+   main.innerHTML=heading('Laporan','Rekap penjualan dan pembayaran, tidak termasuk pesanan batal atau di Sampah.','<button class="btn secondary" data-act="csv">Unduh CSV</button>')+'<div class="metrics">'+metric('Total penjualan',rp(os.reduce((s,o)=>s+o.total,0)),'reports')+metric('Pembayaran tercatat',rp(os.reduce((s,o)=>s+o.paid,0)),'payments','green')+metric('Piutang',rp(os.reduce((s,o)=>s+o.balance,0)),'invoices','amber')+metric('Jumlah order',os.length,'orders')+'</div>'+panel('Rekap bulanan',sums?table(['Bulan order','Jumlah','Total order','Terbayar','Piutang'],sums):empty('Belum ada laporan','Laporan dibuat otomatis dari pesanan.'));
  }
  if(view==='settings'){
   const c=state.settings;
@@ -542,20 +602,37 @@ async function mutate(action,data,message,after){
   connectionStatus('error');
  }finally{if(optimistic)disableModal(false);loading(false);busy=false;}
 }
-function editData(kind,id){let customer=kind==='customer',x=(customer?state.customers:state.products).find(c=>c.id===id)||{},title=(id?'Edit ':'Tambah ')+(customer?'pelanggan':'produk');showModal(title,'<form id="dataForm" class="stack"><div class="form-grid">'+field('Nama','name',x.name,'text',true)+(customer?field('Nomor WhatsApp','phone',x.phone)+area('Alamat','address',x.address)+area('Catatan','notes',x.notes):field('Harga satuan','price',x.price??0,'number',true)+field('Satuan','unit',x.unit||'pcs','text',true))+'</div><div class="flex"><button class="btn" type="submit">Simpan</button><button type="button" class="btn secondary" data-act="close">Batal</button></div></form>');$('dataForm').onsubmit=e=>{e.preventDefault();mutate(customer?'saveCustomer':'saveProduct',{...Object.fromEntries(new FormData(e.target)),...(id?{id}: {})},'Data tersimpan.');};}
-function renderOrderForm(){
- $('main').innerHTML=heading('Transaksi baru','Buat pesanan dan invoice dari satu kali input.')+(!state.customers.length?'<div class="notice" style="margin-bottom:14px">Tambahkan pelanggan terlebih dahulu. <button class="btn secondary small" data-view="customers">Buka pelanggan</button></div>':'')+panel('Rincian pesanan','<form id="orderForm" class="panel-body order-form stack"><div class="form-grid"><label>Pelanggan<select name="customerId" required><option value="">Pilih pelanggan</option>'+state.customers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+(c.phone?' · '+esc(c.phone):'')+'</option>').join('')+'</select></label>'+deadlineFields('Deadline pengerjaan','')+orderAlarmField('default')+field('Penanggung jawab / PIC','pic')+area('Catatan pesanan','notes')+'</div><div><h3>Item pesanan</h3><label style="max-width:320px;margin-top:9px">Tambahkan dari katalog<select id="catalog"><option value="">Pilih produk (opsional)</option>'+state.products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+rp(p.price)+'</option>').join('')+'</select></label><div id="items"></div><button type="button" class="btn secondary small" data-act="addItem">+ Tambah item</button></div><div class="form-grid">'+field('Diskon (Rp)','discount',0,'number')+field('DP (Rp)','dp',0,'number')+'</div><div id="orderTotals" class="totalbox"></div><div><button type="submit" class="btn" '+(!state.customers.length?'disabled':'')+'>Simpan pesanan & buat invoice</button></div></form>');
- addItem();$('catalog').onchange=()=>{const p=state.products.find(p=>p.id===$('catalog').value);if(p){addItem(p);$('catalog').value='';}};
- $('orderForm').oninput=calcOrder;$('orderForm').onsubmit=e=>{e.preventDefault();const form=Object.fromEntries(new FormData(e.target));form.items=collectItems();try{form.due=toDue(form);}catch(err){toast(err.message,true);return;}mutate('saveOrder',form,'Pesanan dan invoice dibuat.',o=>{go('orders');detail(o.id);});};calcOrder();
+function editData(kind,id){let customer=kind==='customer',x=(customer?state.customers:state.products).find(c=>c.id===id)||{},title=(id?'Edit ':'Tambah ')+(customer?'pelanggan':'produk');showModal(title,'<form id="dataForm" class="stack"><div class="form-grid">'+field('Nama','name',x.name,'text',true)+(customer?field('Nomor WhatsApp','phone',x.phone)+area('Alamat','address',x.address)+area('Catatan','notes',x.notes):field('Harga satuan','price',x.price??0,'number',true)+field('Satuan','unit',x.unit||'pcs','text',true))+'</div><div class="flex"><button class="btn" type="submit">Simpan</button>'+(id?'<button type="button" class="btn danger" data-act="archive" data-kind="'+(customer?'customers':'products')+'" data-id="'+esc(id)+'">Hapus</button>':'')+'<button type="button" class="btn secondary" data-act="close">Batal</button></div></form>');$('dataForm').onsubmit=e=>{e.preventDefault();mutate(customer?'saveCustomer':'saveProduct',{...Object.fromEntries(new FormData(e.target)),...(id?{id}: {})},'Data tersimpan.');};}
+function renderOrderForm(existing=null){
+ const edit=!!existing,o=existing||{},customers=[...state.customers];
+ if(edit&&!customers.some(c=>c.id===o.customerId))customers.unshift({id:o.customerId,name:o.customerName,phone:o.customerPhone,archived:true});
+ const body='<form id="orderForm" class="panel-body order-form stack"><div class="form-grid"><label>Pelanggan<select name="customerId" required><option value="">Pilih pelanggan</option>'+customers.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===o.customerId?'selected':'')+'>'+esc(c.name)+(c.phone?' · '+esc(c.phone):'')+(c.archived?' (arsip)':'')+'</option>').join('')+'</select></label>'+deadlineFields('Deadline pengerjaan',o.due||'')+orderAlarmField(o.alarmLead||'default')+field('Penanggung jawab / PIC','pic',o.pic||'')+area('Catatan pesanan','notes',o.notes||'')+'</div><div><h3>Item pesanan</h3><label style="max-width:320px;margin-top:9px">Tambahkan dari katalog<select id="catalog"><option value="">Pilih produk (opsional)</option>'+state.products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+rp(p.price)+'</option>').join('')+'</select></label><div id="items"></div><button type="button" class="btn secondary small" data-act="addItem">+ Tambah item</button></div><div class="form-grid">'+field('Diskon (Rp)','discount',o.discount||0,'number')+(edit?'<label>Pembayaran sudah tercatat (Rp)<input name="dp" type="number" value="'+esc(o.paid||0)+'" readonly></label>':field('DP (Rp)','dp',0,'number'))+'</div><div id="orderTotals" class="totalbox"></div>'+(edit?'<p class="hint">Nomor invoice, tanggal pembuatan, status dan riwayat pembayaran tidak berubah. Total baru tidak boleh kurang dari nominal pembayaran tercatat.</p>':'')+'<div class="flex"><button type="submit" class="btn" '+(!customers.length?'disabled':'')+'>'+(edit?'Simpan perubahan':'Simpan pesanan & buat invoice')+'</button>'+(edit?'<button type="button" class="btn secondary" data-act="close">Batal</button>':'')+'</div></form>';
+ if(edit)showModal('Edit '+o.invoice,body);
+ else $('main').innerHTML=heading('Transaksi baru','Buat pesanan dan invoice dari satu kali input.')+(!state.customers.length?'<div class="notice" style="margin-bottom:14px">Tambahkan pelanggan terlebih dahulu. <button class="btn secondary small" data-view="customers">Buka pelanggan</button></div>':'')+panel('Rincian pesanan',body);
+ if(edit)(o.items||[]).forEach(addItem);else addItem();
+ $('catalog').onchange=()=>{const p=state.products.find(p=>p.id===$('catalog').value);if(p){addItem(p);$('catalog').value='';}};
+ $('orderForm').oninput=calcOrder;$('orderForm').onsubmit=e=>{
+  e.preventDefault();const form=Object.fromEntries(new FormData(e.target));form.items=collectItems();
+  try{form.due=toDue(form);}catch(err){toast(err.message,true);return;}
+  if(edit){form.id=o.id;form.updatedAt=o.updatedAt;}
+  const subtotal=form.items.reduce((sum,i)=>sum+i.qty*i.price,0);
+  if(subtotal-Number(form.discount||0)<Number(form.dp||0)){toast('Total tidak boleh kurang dari pembayaran/DP.',true);return;}
+  mutate(edit?'editOrder':'saveOrder',form,edit?'Transaksi diperbarui.':'Pesanan dan invoice dibuat.',result=>{go('orders');detail(result.id);});
+ };calcOrder();
 }
-function addItem(p={}){const div=document.createElement('div');div.className='item-row';div.innerHTML=field('Produk / jasa','itemName',p.name||'','text',true)+field('Jumlah','itemQty',1,'number',true)+field('Satuan','itemUnit',p.unit||'pcs','text',true)+field('Harga satuan','itemPrice',p.price||0,'number',true)+'<button type="button" data-act="removeItem" aria-label="Hapus item">×</button>';$('items').appendChild(div);calcOrder();}
+function editOrder(id){
+ const order=getActiveRecord('orders',id);if(!order){toast('Pesanan tidak ditemukan.',true);return;}
+ if(view==='new'){if(!confirm('Tutup transaksi baru yang belum disimpan?'))return;go('orders');}
+ renderOrderForm(order);
+}
+function addItem(p={}){const div=document.createElement('div');div.className='item-row';div.innerHTML=field('Produk / jasa','itemName',p.name||'','text',true)+field('Jumlah','itemQty',p.qty??1,'number',true)+field('Satuan','itemUnit',p.unit||'pcs','text',true)+field('Harga satuan','itemPrice',p.price||0,'number',true)+'<button type="button" data-act="removeItem" aria-label="Hapus item">×</button>';$('items').appendChild(div);calcOrder();}
 function collectItems(){return [...document.querySelectorAll('.item-row')].map(r=>({name:r.querySelector('[name=itemName]').value,qty:Number(r.querySelector('[name=itemQty]').value),unit:r.querySelector('[name=itemUnit]').value,price:Number(r.querySelector('[name=itemPrice]').value)}))}
 function calcOrder(){if(!$('orderTotals'))return;const subtotal=collectItems().reduce((s,i)=>s+i.qty*i.price,0),discount=Number(document.querySelector('[name=discount]')?.value||0),dp=Number(document.querySelector('[name=dp]')?.value||0),total=subtotal-discount;$('orderTotals').innerHTML='<div class="pair"><span>Subtotal</span><strong>'+rp(subtotal)+'</strong></div><div class="pair"><span>Diskon</span>'+rp(discount)+'</div><div class="pair"><span>Total tagihan</span><span class="amount">'+rp(total)+'</span></div><div class="pair"><span>Sisa pembayaran</span><strong>'+rp(total-dp)+'</strong></div>';}
 function detail(id){
  const o=state.orders.find(x=>x.id===id);if(!o){toast('Pesanan tidak ditemukan.',true);return;}
  
  const itemTable=table(['Produk / jasa','Jumlah','Harga','Subtotal'],o.items.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.qty)+' '+esc(i.unit)+'</td><td class="money">'+rp(i.price)+'</td><td class="money">'+rp(i.subtotal)+'</td></tr>').join(''));
- showModal(o.invoice,'<div class="stack"><div class="flex between"><div><strong>'+esc(o.customerName)+'</strong><br><small>'+esc(o.customerPhone||'Tanpa nomor WA')+' · '+date(o.createdAt)+'</small></div><div id="detailStatus">'+statusBadge(o.status)+' '+payBadge(o)+'</div></div>'+itemTable+'<div class="totalbox"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair"><strong>Total</strong><strong>'+rp(o.total)+'</strong></div><div class="pair"><span>Dibayar</span>'+rp(o.paid)+'</div><div class="pair"><strong>Sisa bayar</strong><span class="amount">'+rp(o.balance)+'</span></div></div><div class="flex"><button class="btn" data-act="invoice" data-id="'+esc(id)+'">Cetak / PDF invoice</button><button class="btn green" data-act="wa" data-id="'+esc(id)+'" data-kind="confirm">Konfirmasi WhatsApp</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="ready">Pesanan siap</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="bill">Pengingat bayar</button></div><form id="statusForm" class="stack"><h3>Pengerjaan</h3><div class="form-grid"><label>Status<select name="status">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+deadlineFields('Deadline',o.due)+orderAlarmField(o.alarmLead)+field('PIC','pic',o.pic)+'</div><div><button class="btn secondary small" type="submit">Perbarui status</button></div></form>'+(o.balance>0&&o.status!=='Batal'?'<form id="payForm" class="stack"><h3>Tambah pembayaran</h3><div class="form-grid">'+field('Nominal','amount',o.balance,'number',true)+field('Catatan','note','Pelunasan')+'</div><div><button class="btn small" type="submit">Catat pembayaran</button></div></form>':'')+'<div><small>Catatan: '+esc(o.notes||'—')+'</small></div></div>');
+ showModal(o.invoice,'<div class="stack"><div class="flex between"><div><strong>'+esc(o.customerName)+'</strong><br><small>'+esc(o.customerPhone||'Tanpa nomor WA')+' · '+date(o.createdAt)+'</small></div><div id="detailStatus">'+statusBadge(o.status)+' '+payBadge(o)+'</div></div>'+itemTable+'<div class="totalbox"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair"><strong>Total</strong><strong>'+rp(o.total)+'</strong></div><div class="pair"><span>Dibayar</span>'+rp(o.paid)+'</div><div class="pair"><strong>Sisa bayar</strong><span class="amount">'+rp(o.balance)+'</span></div></div><div class="flex"><button class="btn" data-act="invoice" data-id="'+esc(id)+'">Cetak / PDF invoice</button><button class="btn green" data-act="wa" data-id="'+esc(id)+'" data-kind="confirm">Konfirmasi WhatsApp</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="ready">Pesanan siap</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="bill">Pengingat bayar</button><button class="btn secondary" data-act="editOrder" data-id="'+esc(id)+'">Edit transaksi</button><button class="btn danger" data-act="archive" data-kind="orders" data-id="'+esc(id)+'">Hapus pesanan</button></div><form id="statusForm" class="stack"><h3>Pengerjaan</h3><div class="form-grid"><label>Status<select name="status">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+deadlineFields('Deadline',o.due)+orderAlarmField(o.alarmLead)+field('PIC','pic',o.pic)+'</div><div><button class="btn secondary small" type="submit">Perbarui status</button></div></form>'+(o.balance>0&&o.status!=='Batal'?'<form id="payForm" class="stack"><h3>Tambah pembayaran</h3><div class="form-grid">'+field('Nominal','amount',o.balance,'number',true)+field('Catatan','note','Pelunasan')+'</div><div><button class="btn small" type="submit">Catat pembayaran</button></div></form>':'')+'<div><small>Catatan: '+esc(o.notes||'—')+'</small></div></div>');
  $('statusForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));try{d.due=toDue(d);}catch(err){toast(err.message,true);return;}mutate('updateOrder',{id,...d},'Status diperbarui.',()=>{go(view);detail(id);});};
  if($('payForm'))$('payForm').onsubmit=e=>{e.preventDefault();mutate('addPayment',{id,...Object.fromEntries(new FormData(e.target))},'Pembayaran dicatat.',()=>{go(view);detail(id);});};
 }
@@ -572,7 +649,7 @@ document.addEventListener('click',async e=>{
  if(a==='menu'){toggleSidebar();return;}
  if(a==='menuClose'){closeSidebar();return;}
  if(a==='close')closeModal();
- if(a==='logout'){await stopBackgroundOnLogout();try{await api('authLogout');}catch(_){}localLogout();}
+ if(a==='logout'){if(COOKIE_AUTH&&!navigator.onLine){toast('Sambungkan internet untuk keluar dengan aman.',true);return;}busy=true;loading(true,'Mengakhiri sesi...');try{await stopBackgroundOnLogout();await api('authLogout');localLogout();}catch(err){toast('Belum dapat mengakhiri sesi. Coba lagi. '+err.message,true);}finally{busy=false;loading(false);}return;}
  if(a==='backgroundToggle'){await toggleBackground();return;}
  if(a==='backgroundTest'){await testBackground();return;}
  if(a==='alarmToggle'){await toggleAlarm();return;}
@@ -586,6 +663,11 @@ document.addEventListener('click',async e=>{
  if(a==='adminStatus'&&ADMIN_PORTAL&&accountRole==='admin'&&!busy){const active=b.dataset.active==='true';if(!confirm(active?'Aktifkan akun pengguna ini?':'Nonaktifkan akun ini dan hentikan sesi aktifnya?'))return;busy=true;loading(true,'Menyimpan status...');try{await api('authSetUserStatus',{id:id,active:active});toast('Status akun diperbarui.');renderPlatform();}catch(err){toast(err.message,true);}finally{busy=false;loading(false);}return;}
  if(a==='adminSecurity'&&ADMIN_PORTAL&&accountRole==='admin'){if(!confirm('Keluar dari sesi dan atur ulang password atau PIN?'))return;try{await api('authLogout');}catch(_){}localLogout();authSwitch('adminOtpRequest');return;}
  if(a==='refresh'&&!busy){if((view==='new'||view==='settings'||!$('modal').hidden)&&!confirm('Muat ulang? Perubahan yang belum disimpan akan hilang.'))return;busy=true;clearReads();loading(true);try{if(workMode==='platform')go(view);else{await loadWorkspaceList();await refresh();closeModal();go(view);refreshAlarms();}toast('Data diperbarui.');}catch(err){toast(err.message,true);}finally{loading(false);busy=false;}}
+ if(a==='editOrder'){editOrder(id);return;}
+ if(a==='archive'){confirmArchive(b.dataset.kind,id);return;}
+ if(a==='archiveConfirm'){await mutate('archiveRecord',{kind:b.dataset.kind,id},'Data dipindahkan ke Sampah.');return;}
+ if(a==='restoreRecord'){await mutate('restoreRecord',{kind:b.dataset.kind,id},'Data dipulihkan.');return;}
+ if(a==='reloadTrash'){renderTrash();return;}
  if(a==='customer'||a==='product')editData(a,id);
  if(a==='detail')detail(id);
  if(a==='invoice')invoice(id);
@@ -601,7 +683,7 @@ document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='
 $('workspaceSelect').addEventListener('change',e=>switchWorkspace(e.target.value));
 setInterval(remind,60000);setInterval(refreshAlarms,60000);setInterval(checkAlarm,5000);
 setupV5();
-const saved=sessionStorage.getItem(SESSION_KEY);if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem(SESSION_KEY);
+const saved=sessionStorage.getItem(SESSION_KEY);if(COOKIE_AUTH){sessionStorage.removeItem(SESSION_KEY);signIn('cookie',true);}else if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem(SESSION_KEY);
 </script>
 </body>
 </html>
