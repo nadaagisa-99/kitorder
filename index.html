@@ -66,15 +66,18 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
 
 
 .remember-field{display:flex;align-items:center;gap:9px;font-size:13px}.remember-field input{width:18px;min-height:18px;height:18px;flex:none}.trash-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.trash-card>div{min-width:0;overflow-wrap:anywhere}.trash-card small{display:block}.trash-card .btn{flex:none}@media(max-width:700px){.trash-card .btn{width:100%;min-height:44px}.remember-field{min-height:44px}}
+/* Customer tracking and payment details */
+.tracking-page{min-height:100dvh;background:var(--bg);padding:24px 16px 50px}.tracking-wrap{max-width:760px;margin:auto}.tracking-brand{margin:4px 0 23px}.track-header{padding:22px;border-radius:16px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:15px}.track-header h1{font-size:27px;margin:7px 0 4px}.track-card{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--white);margin:13px 0;box-shadow:var(--shadow)}.track-card h2{margin-bottom:13px}.track-steps{display:grid;gap:0;margin:16px 0 4px}.track-step{display:flex;gap:12px;align-items:center;min-height:40px;color:var(--muted);font-weight:600;position:relative}.track-step i{border:2px solid var(--line);background:var(--white);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-style:normal;flex:none;z-index:1}.track-step:not(:last-child):after{content:'';position:absolute;left:12px;top:29px;height:24px;width:2px;background:var(--line)}.track-step.done{color:var(--green)}.track-step.done i{background:#d9f6e7;border-color:#9adbbc;color:#14865f}.track-step.current{color:var(--blue);font-weight:800}.track-step.current i{background:var(--blue);border-color:var(--blue);color:white}.track-pay{background:#ecf4ff;border-color:#c8ddff}.track-pay .amount{font-size:26px}.track-items{display:grid;gap:10px}.track-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.track-item:last-child{border:0}.track-item strong{overflow-wrap:anywhere}.track-qr{display:block;max-width:min(280px,100%);max-height:340px;object-fit:contain;background:#fff;border:1px solid #d7e0ec;border-radius:12px;padding:10px;margin:14px auto}.pay-setup{border-top:1px solid var(--line);padding-top:15px}.pay-setup .form-grid{gap:12px}.pay-setup h3{margin:4px 0 10px}.track-linkbox{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px}.track-linkbox .flex{margin-top:9px}.track-linkbox input{font-size:12px}.pay-summary{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:13px}.pay-history{font-size:12px}.track-note{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.track-card .btn{white-space:normal}.tracking-page .btn{min-height:42px}.track-footer{color:var(--muted);font-size:12px;text-align:center;margin:22px 0}.tracking-page .totalbox{background:var(--bg)}@media(max-width:560px){.tracking-page{padding:16px 12px 36px}.track-header,.track-card{padding:16px}.track-header h1{font-size:23px}.track-card .btn{width:100%}.track-linkbox .flex{flex-wrap:wrap}}
 </style>
 </head>
 <body>
+<main id="trackingPage" class="tracking-page" hidden><div class="tracking-wrap"><div class="brand tracking-brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><div id="trackingContent" role="status" aria-live="polite"></div></div></main>
 <section id="login" class="login">
   <aside class="login-info">
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
     <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 5.1</small>
+    <small style="color:#b7c7de">KitOrder · Versi 5.2</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
@@ -91,7 +94,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="sidebar-head"><div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><button class="sidebar-close" data-act="menuClose" aria-label="Tutup sidebar" title="Tutup sidebar">×</button></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <div class="workspace-tools" id="workspaceTools" hidden><select id="workspaceSelect" aria-label="Pilih usaha"></select><button class="btn secondary small" id="alarmToggleSide" data-act="alarmToggle">🔕 Aktifkan alarm</button></div><nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.1</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2</footer>
   </aside>
   <section><header class="top"><div class="flex"><button id="sidebarToggle" class="btn secondary small mobile-menu" data-act="menu" aria-controls="sidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex top-actions"><span class="online" id="connectionStatus" role="status"><span class="dot"></span><span>Terhubung</span></span><button class="btn secondary small theme-toggle" data-act="theme" id="themeToggle" title="Mode gelap" aria-label="Aktifkan mode gelap">☾</button><button class="btn secondary small install-top" id="installTop" data-act="install" hidden>Pasang</button><button class="btn secondary small" data-act="refresh" aria-label="Muat ulang" title="Muat ulang">↻ <span class="refresh-label">Muat ulang</span></button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section><nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama"></nav>
@@ -208,7 +211,7 @@ function loading(on,txt='Memuat data...'){
 async function api(action,data={},force=false){
  const cacheable=action==='list'||action==='authAdminOverview';
  if(!cacheable){
-  if(['saveOrder','editOrder','archiveRecord','restoreRecord','updateOrder','addPayment','saveCustomer','saveProduct','saveSettings','authWorkspaceCreate','authWorkspacePurge','authWorkspaceArchive','authWorkspaceRestore','authSaveSystem','authSetUserStatus'].includes(action))clearReads();
+  if(['saveOrder','editOrder','archiveRecord','restoreRecord','shareTracking','updateOrder','addPayment','saveCustomer','saveProduct','saveSettings','authWorkspaceCreate','authWorkspacePurge','authWorkspaceArchive','authWorkspaceRestore','authSaveSystem','authSetUserStatus'].includes(action))clearReads();
   return apiNetwork(action,data);
  }
  const id=readIdentity(action),entry=reads.get(id),epoch=readEpoch;
@@ -236,6 +239,8 @@ function applyWorkspaceState(next){
 }
 
 const ADMIN_PORTAL=/\/admin\/?$/.test(location.pathname);
+const TRACK_MODE=!ADMIN_PORTAL&&String(location.hash||'').startsWith('#track=');
+const TRACK_TOKEN=TRACK_MODE?String(location.hash).slice(7):'';
 const SESSION_KEY=ADMIN_PORTAL?'ko_admin_session':'ko_user_session';
 const COOKIE_AUTH=!ADMIN_PORTAL&&!location.hostname.endsWith('github.io');
 const defaultStage=ADMIN_PORTAL?'admin':'ownerLogin';
@@ -366,7 +371,7 @@ $('loginForm').addEventListener('click',async e=>{
  if(b.dataset.auth==='ownerResend'){busy=true;loading(true,'Mengirim OTP...');try{await api('authOwnerRequest',{email:pendingEmail});authSwitch('ownerVerify');}catch(err){loginError(err);}finally{busy=false;loading(false);}}
  else authSwitch(b.dataset.auth);
 });
-authSwitch(defaultStage);loadPublicConfig();
+if(!TRACK_MODE){authSwitch(defaultStage);loadPublicConfig();}
 
 const sidebarMedia=window.matchMedia('(max-width:700px)');
 const SIDEBAR_KEY='ko_sidebar_collapsed';
@@ -490,9 +495,9 @@ function render(){
  }
  if(view==='settings'){
   const c=state.settings;
-  main.innerHTML=heading('Pengaturan','Sesuaikan identitas dan pengaturan usaha Anda.')+panel('Identitas usaha','<form id="settingsForm" class="panel-body stack"><div class="form-grid">'+field('Nama usaha','name',c.name,'text',true)+field('Jenis usaha','type',c.type)+field('Nomor WhatsApp usaha','phone',c.phone)+field('Prefix invoice','prefix',c.prefix)+field('Warna identitas','color',c.color,'color')+field('Pengingat sebelum deadline (jam)','reminderHours',c.reminderHours||24,'number',true)+defaultAlarmField(c.alarmMinutes)+area('Alamat','address',c.address)+area('Rekening / instruksi pembayaran','bank',c.bank)+'</div><div><button class="btn" type="submit">Simpan pengaturan</button></div></form>');
+  main.innerHTML=heading('Pengaturan','Sesuaikan identitas dan pengaturan usaha Anda.')+panel('Identitas usaha','<form id="settingsForm" class="panel-body stack"><div class="form-grid">'+field('Nama usaha','name',c.name,'text',true)+field('Jenis usaha','type',c.type)+field('Nomor WhatsApp usaha','phone',c.phone)+field('Prefix invoice','prefix',c.prefix)+field('Warna identitas','color',c.color,'color')+field('Pengingat sebelum deadline (jam)','reminderHours',c.reminderHours||24,'number',true)+defaultAlarmField(c.alarmMinutes)+area('Alamat','address',c.address)+area('Instruksi tambahan pada invoice','bank',c.bank)+'</div>'+paymentSettingsFields(c)+'<div><button class="btn" type="submit">Simpan pengaturan</button></div></form>');
   main.insertAdjacentHTML('beforeend',installCard());
-   $('settingsForm').onsubmit=e=>{e.preventDefault();mutate('saveSettings',Object.fromEntries(new FormData(e.target)),'Pengaturan tersimpan.');};
+   setupPaymentSettings(c);
  }
 }
 
@@ -572,6 +577,82 @@ function renderBackgroundCard(){
 }
 function renderAlarmCard(){return renderBackgroundCard()+'<div class="alarm-card"><div><h2>Alarm suara saat tab terbuka '+(alarmEnabled?'• Aktif':'')+'</h2><p>Alarm suara berulang untuk semua usaha selama tab KitOrder terbuka. Aktifkan kembali setelah membuka ulang halaman.</p></div><div class="flex"><button class="btn '+(alarmEnabled?'secondary alarm-on':'')+'" data-act="alarmToggle">'+(alarmEnabled?'Matikan alarm':'Aktifkan alarm suara')+'</button><button class="btn secondary" data-act="alarmTest">Tes suara</button></div></div>';}
 
+function safeHttps(v){try{const u=new URL(String(v||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(_){return '';}}
+function safeQrisImage(v){return typeof v==='string'&&v.length<=32000&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';}
+function methodLabel(v){return ['QRIS','Tunai','Transfer'].includes(v)?v:'Belum ditentukan';}
+function statusLabel(v){return {Baru:'Pesanan diterima',Konfirmasi:'Pesanan dikonfirmasi',Proses:'Sedang dikerjakan',Siap:'Siap diambil / dikirim',Selesai:'Pesanan sudah selesai',Batal:'Pesanan dibatalkan'}[v]||v;}
+function paymentMethodField(label,name,value,blank='Belum ditentukan',required=false){
+ return '<label>'+label+'<select name="'+name+'" '+(required?'required':'')+'>'+(blank?'<option value="" '+(!value?'selected':'')+'>'+esc(blank)+'</option>':'')+['Tunai','QRIS','Transfer'].map(m=>'<option value="'+m+'" '+(m===value?'selected':'')+'>'+m+'</option>').join('')+'</select></label>';
+}
+function paymentSettingsFields(c){
+ return '<section class="pay-setup stack"><h2>Metode pembayaran</h2><div><h3>Transfer bank</h3><div class="form-grid">'+field('Nama bank','bankName',c.bankName||'')+field('Nama pemilik rekening','bankAccountName',c.bankAccountName||'')+field('Nomor rekening','bankAccountNo',c.bankAccountNo||'')+'</div></div><div><h3>QRIS</h3>'+field('Tautan pembayaran QRIS dari penyedia (opsional)','qrisUrl',c.qrisUrl||'','url')+'<label style="margin-top:12px">Unggah gambar QRIS usaha (PNG, JPG, WebP)<input id="qrisFile" type="file" accept="image/png,image/jpeg,image/webp"></label><img id="qrisPreview" class="track-qr" '+(safeQrisImage(c.qrisImage)?'src="'+esc(c.qrisImage)+'"':'hidden')+' alt="Pratinjau kode QRIS"><div class="flex"><button id="qrisClear" type="button" class="btn secondary small" '+(safeQrisImage(c.qrisImage)?'':'hidden')+'>Hapus gambar QRIS</button></div><p id="qrisHint" class="hint">Unggah kode QRIS merchant milik usaha Anda. Atau, gunakan tautan pembayaran resmi dari penyedia. Coba pindai pratinjau sebelum menyimpan. Konfirmasi pembayaran masih manual.</p></div></section>';
+}
+async function readQrisImage(file){
+ if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>10*1024*1024)throw Error('Pilih gambar PNG/JPG/WebP maksimal 10 MB.');
+ const raw=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(Error('Gambar tidak dapat dibaca.'));fr.readAsDataURL(file);});
+ if(safeQrisImage(raw))return raw;
+ const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Gambar tidak dapat dibuka.'));i.src=raw;});
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d');
+ for(const size of [768,640,512,400]){
+  const scale=Math.min(1,size/Math.max(img.width,img.height));cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+  for(const data of [cv.toDataURL('image/png'),cv.toDataURL('image/jpeg',0.92)])if(safeQrisImage(data))return data;
+ }
+ throw Error('Gambar terlalu besar. Potong gambar hingga hanya area QRIS, atau gunakan tautan pembayaran.');
+}
+function setupPaymentSettings(c){
+ let qris=safeQrisImage(c.qrisImage),working=false;const form=$('settingsForm'),f=$('qrisFile'),preview=$('qrisPreview'),clear=$('qrisClear'),hint=$('qrisHint');
+ function update(){preview.hidden=!qris;if(qris)preview.src=qris;else preview.removeAttribute('src');clear.hidden=!qris;}
+ f.onchange=async()=>{const file=f.files?.[0];if(!file)return;working=true;hint.textContent='Memproses gambar QRIS…';try{const data=await readQrisImage(file);if($('settingsForm')!==form)return;qris=data;update();hint.textContent='Gambar siap. Pastikan QRIS dapat dipindai sebelum menyimpan.';}catch(err){hint.textContent=err.message;toast(err.message,true);}finally{working=false;f.value='';}};
+ clear.onclick=()=>{if(working)return;qris='';update();hint.textContent='Gambar akan dihapus setelah pengaturan disimpan.';};
+ form.onsubmit=e=>{e.preventDefault();if(working){toast('Tunggu gambar selesai diproses.',true);return;}const d=Object.fromEntries(new FormData(form));d.qrisImage=qris;mutate('saveSettings',d,'Pengaturan tersimpan.');};
+}
+function updateMethodHint(m){
+ const hint=$('payMethodHint'),c=state.settings,box=$('orderQrisFields');if(!hint||!box)return;box.hidden=m!=='QRIS';
+ const url=$('orderForm').querySelector('[name=qrisPaymentUrl]')?.value;
+ hint.textContent=m==='Transfer'?(c.bankName&&c.bankAccountName&&c.bankAccountNo?'Instruksi transfer: '+c.bankName+' · '+c.bankAccountName+' · '+c.bankAccountNo:'Lengkapi rekening transfer di Pengaturan usaha.'):m==='QRIS'?(safeHttps(url||c.qrisUrl)||safeQrisImage(c.qrisImage)?'Link atau gambar QRIS akan tersedia bagi pelanggan.':'Isi tautan khusus pesanan atau unggah QRIS di Pengaturan usaha.'):m==='Tunai'?'Pelanggan membayar langsung kepada penjual.':'Tentukan metode jika ingin menyertakan instruksi pembayaran.';
+}
+function trackingLink(o){return o.trackingKey?'https://kitorder.pages.dev/#track='+encodeURIComponent(workspaceId+'.'+o.id+'.'+o.trackingKey):'';}
+function trackingControls(o){
+ const link=trackingLink(o),id=esc(o.id);
+ return '<section class="track-linkbox"><h3>Pelacakan pelanggan</h3><p class="hint">Pelanggan dapat melihat progres dan tagihan tanpa akun. Bagikan hanya kepada pelanggan terkait.</p>'+(link?'<input readonly aria-label="Link pelacakan pelanggan" value="'+esc(link)+'"><div class="flex"><button class="btn secondary small" data-act="copyTracking" data-id="'+id+'">Salin link</button><a class="btn secondary small" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Buka tampilan pelanggan</a><button class="btn secondary small" data-act="rotateTracking" data-id="'+id+'">Buat link baru</button><button class="btn danger small" data-act="disableTracking" data-id="'+id+'">Nonaktifkan</button></div>':'<button class="btn secondary small" data-act="shareTracking" data-id="'+id+'">Aktifkan link pelanggan</button>')+'</section>';
+}
+async function copyText(s,message){try{await navigator.clipboard.writeText(s);toast(message);}catch(_){window.prompt('Salin teks berikut:',s);}}
+function paymentDetail(o){
+ const history=(o.payments||[]).map(p=>'<tr><td>'+esc(date(p.date))+'</td><td>'+esc(p.method||'Tidak tercatat')+'</td><td>'+esc(p.note||'—')+'</td><td class="money">'+rp(p.amount)+'</td></tr>').join('');
+ return '<div class="pay-summary"><strong>Metode pembayaran: '+esc(methodLabel(o.paymentMethod))+'</strong>'+(o.qrisPaymentUrl&&safeHttps(o.qrisPaymentUrl)?'<p><a href="'+esc(safeHttps(o.qrisPaymentUrl))+'" target="_blank" rel="noopener noreferrer">Link QRIS khusus pesanan</a></p>':'')+'</div>'+(history?'<div class="pay-history"><h3>Riwayat pembayaran</h3>'+table(['Tanggal','Metode','Catatan','Nominal'],history)+'</div>':'');
+}
+function invoicePaymentInfo(o,c){
+ const lines=[];if(o.paymentMethod)lines.push('Metode pembayaran: '+o.paymentMethod);
+ if(o.balance>0&&o.status!=='Batal'){
+  if(o.paymentMethod==='Transfer'&&c.bankName&&c.bankAccountName&&c.bankAccountNo)lines.push('Bank: '+c.bankName,'Atas nama: '+c.bankAccountName,'No. rekening: '+c.bankAccountNo);
+  if(o.paymentMethod==='QRIS'){const p=safeHttps(o.qrisPaymentUrl||c.qrisUrl)||trackingLink(o);if(p)lines.push('Link pembayaran QRIS: '+p);}
+ }
+ if(trackingLink(o))lines.push('Pantau pesanan: '+trackingLink(o));if(c.bank)lines.push(c.bank);return lines.join('\n');
+}
+let trackBusy=false;
+function renderTracking(o){
+ const steps=['Baru','Konfirmasi','Proses','Siap','Selesai'],pos=steps.indexOf(o.status);
+ const items=(o.items||[]).map(i=>'<div class="track-item"><div><strong>'+esc(i.name)+'</strong><p class="muted">'+esc(i.qty)+' '+esc(i.unit)+' × '+rp(i.price)+'</p></div><strong>'+rp(i.subtotal)+'</strong></div>').join('');
+ const active=o.status!=='Batal',payment=o.payment||{},due=o.balance>0&&active;
+ let method='';
+ if(due&&payment.method==='QRIS'){const image=safeQrisImage(payment.qrisImage),url=safeHttps(payment.qrisUrl);method='<h2>Bayar dengan QRIS</h2>'+(image?'<img class="track-qr" src="'+esc(image)+'" alt="Kode QRIS merchant">':'')+(url?'<a class="btn block" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Buka link pembayaran QRIS</a>':'')+(image?'<p>Pindai atau simpan gambar QRIS dengan aplikasi pembayaran yang mendukung QRIS. Masukkan nominal sesuai sisa tagihan.</p>':'')+(!image&&!url?'<p>QRIS belum tersedia. Hubungi penjual.</p>':'');}
+ else if(due&&payment.method==='Transfer')method='<h2>Transfer bank</h2>'+(payment.bankName&&payment.bankAccountName&&payment.bankAccountNo?'<div class="totalbox"><div class="pair"><span>Bank</span><strong>'+esc(payment.bankName)+'</strong></div><div class="pair"><span>Atas nama</span><strong>'+esc(payment.bankAccountName)+'</strong></div><div class="pair"><span>Nomor rekening</span><strong>'+esc(payment.bankAccountNo)+'</strong></div></div><button class="btn secondary" id="copyBankAccount" type="button">Salin nomor rekening</button>':'<p>Informasi rekening belum tersedia. Hubungi penjual.</p>');
+ else if(due&&payment.method==='Tunai')method='<h2>Pembayaran tunai</h2><p>Bayar langsung kepada penjual sesuai sisa tagihan.</p>';
+ else if(due)method='<h2>Metode pembayaran</h2><p>Hubungi penjual untuk memilih cara pembayaran.</p>';
+ $('trackingContent').innerHTML='<section class="track-header"><div class="flex between"><span class="muted">'+esc(o.businessName)+'</span>'+statusBadge(o.status)+'</div><h1>'+esc(statusLabel(o.status))+'</h1><strong>'+esc(o.invoice)+'</strong><p class="muted">Diperbarui: '+esc(date(o.updatedAt||o.createdAt))+'</p>'+(o.due?'<p><strong>Estimasi deadline:</strong> '+esc(date(o.due))+'</p>':'')+'</section><section class="track-card"><h2>Progres pesanan</h2>'+(active?'<div class="track-steps">'+steps.map((v,i)=>'<div class="track-step '+(i<pos?'done':i===pos?'current':'')+'"><i>'+(i<pos?'✓':i+1)+'</i><span>'+esc(statusLabel(v))+'</span></div>').join('')+'</div>':'<p class="notice">Pesanan dibatalkan. Hubungi penjual jika membutuhkan bantuan.</p>')+'</section><section class="track-card"><h2>Rincian pesanan</h2><div class="track-items">'+items+'</div><div class="totalbox"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair"><strong>Total</strong><strong>'+rp(o.total)+'</strong></div><div class="pair"><span>Terbayar</span>'+rp(o.paid)+'</div><div class="pair"><strong>Sisa bayar</strong><span class="amount">'+rp(o.balance)+'</span></div></div></section>'+(active&&o.balance<=0?'<section class="track-card"><h2>✓ Pembayaran lunas</h2></section>':method?'<section class="track-card"><div class="track-pay-note"><strong>Sisa pembayaran: '+rp(o.balance)+'</strong></div>'+method+'<p class="track-note">Status pembayaran diperbarui setelah penjual mengonfirmasi penerimaan dana.</p></section>':'')+'<button id="reloadTrack" class="btn secondary" type="button">Perbarui status</button><p class="track-footer">KitOrder · Pelacakan pelanggan</p>';
+ $('reloadTrack').onclick=()=>loadTracking(true);const copy=$('copyBankAccount');if(copy)copy.onclick=()=>copyText(payment.bankAccountNo,'Nomor rekening disalin.');
+ document.title=String(o.invoice)+' · KitOrder';
+}
+async function loadTracking(manual=false){
+ if(trackBusy)return;trackBusy=true;if(manual){const b=$('reloadTrack');if(b)b.disabled=true;}
+ try{const o=await api('trackOrder',{token:TRACK_TOKEN});renderTracking(o);}
+ catch(err){$('trackingContent').innerHTML='<section class="track-card"><h1>Pesanan tidak dapat ditampilkan</h1><p>'+esc(err.message)+'</p><p class="muted">Pastikan tautan benar dan minta tautan terbaru dari penjual.</p><button id="reloadTrack" class="btn secondary" type="button">Coba lagi</button></section>';$('reloadTrack').onclick=()=>loadTracking(true);}
+ finally{trackBusy=false;const b=$('reloadTrack');if(b)b.disabled=false;}
+}
+function startTracking(){
+ $('login').hidden=true;$('app').hidden=true;$('trackingPage').hidden=false;$('trackingContent').innerHTML='<section class="track-card"><p>Memuat status pesanan…</p></section>';
+ document.title='Pantau pesanan · KitOrder';loadTracking();setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadTracking()},45000);
+}
 function field(label,name,value='',type='text',required=false){return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(value??'')+'" '+(required?'required':'')+(type==='number'?' min="0" step="any"':'')+'></label>'}
 function area(label,name,value=''){return '<label class="wide">'+label+'<textarea name="'+name+'">'+esc(value??'')+'</textarea></label>'}
 function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').hidden=false;}
@@ -606,13 +687,14 @@ function editData(kind,id){let customer=kind==='customer',x=(customer?state.cust
 function renderOrderForm(existing=null){
  const edit=!!existing,o=existing||{},customers=[...state.customers];
  if(edit&&!customers.some(c=>c.id===o.customerId))customers.unshift({id:o.customerId,name:o.customerName,phone:o.customerPhone,archived:true});
- const body='<form id="orderForm" class="panel-body order-form stack"><div class="form-grid"><label>Pelanggan<select name="customerId" required><option value="">Pilih pelanggan</option>'+customers.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===o.customerId?'selected':'')+'>'+esc(c.name)+(c.phone?' · '+esc(c.phone):'')+(c.archived?' (arsip)':'')+'</option>').join('')+'</select></label>'+deadlineFields('Deadline pengerjaan',o.due||'')+orderAlarmField(o.alarmLead||'default')+field('Penanggung jawab / PIC','pic',o.pic||'')+area('Catatan pesanan','notes',o.notes||'')+'</div><div><h3>Item pesanan</h3><label style="max-width:320px;margin-top:9px">Tambahkan dari katalog<select id="catalog"><option value="">Pilih produk (opsional)</option>'+state.products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+rp(p.price)+'</option>').join('')+'</select></label><div id="items"></div><button type="button" class="btn secondary small" data-act="addItem">+ Tambah item</button></div><div class="form-grid">'+field('Diskon (Rp)','discount',o.discount||0,'number')+(edit?'<label>Pembayaran sudah tercatat (Rp)<input name="dp" type="number" value="'+esc(o.paid||0)+'" readonly></label>':field('DP (Rp)','dp',0,'number'))+'</div><div id="orderTotals" class="totalbox"></div>'+(edit?'<p class="hint">Nomor invoice, tanggal pembuatan, status dan riwayat pembayaran tidak berubah. Total baru tidak boleh kurang dari nominal pembayaran tercatat.</p>':'')+'<div class="flex"><button type="submit" class="btn" '+(!customers.length?'disabled':'')+'>'+(edit?'Simpan perubahan':'Simpan pesanan & buat invoice')+'</button>'+(edit?'<button type="button" class="btn secondary" data-act="close">Batal</button>':'')+'</div></form>';
+ const body='<form id="orderForm" class="panel-body order-form stack"><div class="form-grid"><label>Pelanggan<select name="customerId" required><option value="">Pilih pelanggan</option>'+customers.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===o.customerId?'selected':'')+'>'+esc(c.name)+(c.phone?' · '+esc(c.phone):'')+(c.archived?' (arsip)':'')+'</option>').join('')+'</select></label>'+deadlineFields('Deadline pengerjaan',o.due||'')+orderAlarmField(o.alarmLead||'default')+field('Penanggung jawab / PIC','pic',o.pic||'')+area('Catatan pesanan','notes',o.notes||'')+'</div><div><h3>Item pesanan</h3><label style="max-width:320px;margin-top:9px">Tambahkan dari katalog<select id="catalog"><option value="">Pilih produk (opsional)</option>'+state.products.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+rp(p.price)+'</option>').join('')+'</select></label><div id="items"></div><button type="button" class="btn secondary small" data-act="addItem">+ Tambah item</button></div><div class="form-grid">'+field('Diskon (Rp)','discount',o.discount||0,'number')+(edit?'<label>Pembayaran sudah tercatat (Rp)<input name="dp" type="number" value="'+esc(o.paid||0)+'" readonly></label>':field('DP (Rp)','dp',0,'number'))+paymentMethodField('Metode pembayaran pesanan','paymentMethod',edit?(o.paymentMethod||''):'Tunai','Belum ditentukan')+(edit?'':paymentMethodField('Metode pembayaran DP (jika ada)','dpMethod','','Ikuti metode pesanan'))+'<div id="orderQrisFields" class="wide" '+(o.paymentMethod==='QRIS'?'':'hidden')+'>'+field('Tautan QRIS khusus pesanan (opsional)','qrisPaymentUrl',o.qrisPaymentUrl||'','url')+'<p class="hint">Kosongkan untuk menggunakan QRIS dari Pengaturan usaha.</p></div></div><div id="payMethodHint" class="pay-summary"></div><div id="orderTotals" class="totalbox"></div>'+(edit?'<p class="hint">Nomor invoice, tanggal pembuatan, status dan riwayat pembayaran tidak berubah. Total baru tidak boleh kurang dari nominal pembayaran tercatat.</p>':'')+'<div class="flex"><button type="submit" class="btn" '+(!customers.length?'disabled':'')+'>'+(edit?'Simpan perubahan':'Simpan pesanan & buat invoice')+'</button>'+(edit?'<button type="button" class="btn secondary" data-act="close">Batal</button>':'')+'</div></form>';
  if(edit)showModal('Edit '+o.invoice,body);
  else $('main').innerHTML=heading('Transaksi baru','Buat pesanan dan invoice dari satu kali input.')+(!state.customers.length?'<div class="notice" style="margin-bottom:14px">Tambahkan pelanggan terlebih dahulu. <button class="btn secondary small" data-view="customers">Buka pelanggan</button></div>':'')+panel('Rincian pesanan',body);
  if(edit)(o.items||[]).forEach(addItem);else addItem();
  $('catalog').onchange=()=>{const p=state.products.find(p=>p.id===$('catalog').value);if(p){addItem(p);$('catalog').value='';}};
+ const meth=$('orderForm').querySelector('[name=paymentMethod]');meth.onchange=()=>updateMethodHint(meth.value);$('orderForm').querySelector('[name=qrisPaymentUrl]').oninput=()=>updateMethodHint(meth.value);updateMethodHint(meth.value);
  $('orderForm').oninput=calcOrder;$('orderForm').onsubmit=e=>{
-  e.preventDefault();const form=Object.fromEntries(new FormData(e.target));form.items=collectItems();
+  e.preventDefault();const form=Object.fromEntries(new FormData(e.target));form.items=collectItems();if(!form.dpMethod)form.dpMethod=form.paymentMethod;
   try{form.due=toDue(form);}catch(err){toast(err.message,true);return;}
   if(edit){form.id=o.id;form.updatedAt=o.updatedAt;}
   const subtotal=form.items.reduce((sum,i)=>sum+i.qty*i.price,0);
@@ -632,12 +714,37 @@ function detail(id){
  const o=state.orders.find(x=>x.id===id);if(!o){toast('Pesanan tidak ditemukan.',true);return;}
  
  const itemTable=table(['Produk / jasa','Jumlah','Harga','Subtotal'],o.items.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.qty)+' '+esc(i.unit)+'</td><td class="money">'+rp(i.price)+'</td><td class="money">'+rp(i.subtotal)+'</td></tr>').join(''));
- showModal(o.invoice,'<div class="stack"><div class="flex between"><div><strong>'+esc(o.customerName)+'</strong><br><small>'+esc(o.customerPhone||'Tanpa nomor WA')+' · '+date(o.createdAt)+'</small></div><div id="detailStatus">'+statusBadge(o.status)+' '+payBadge(o)+'</div></div>'+itemTable+'<div class="totalbox"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair"><strong>Total</strong><strong>'+rp(o.total)+'</strong></div><div class="pair"><span>Dibayar</span>'+rp(o.paid)+'</div><div class="pair"><strong>Sisa bayar</strong><span class="amount">'+rp(o.balance)+'</span></div></div><div class="flex"><button class="btn" data-act="invoice" data-id="'+esc(id)+'">Cetak / PDF invoice</button><button class="btn green" data-act="wa" data-id="'+esc(id)+'" data-kind="confirm">Konfirmasi WhatsApp</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="ready">Pesanan siap</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="bill">Pengingat bayar</button><button class="btn secondary" data-act="editOrder" data-id="'+esc(id)+'">Edit transaksi</button><button class="btn danger" data-act="archive" data-kind="orders" data-id="'+esc(id)+'">Hapus pesanan</button></div><form id="statusForm" class="stack"><h3>Pengerjaan</h3><div class="form-grid"><label>Status<select name="status">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+deadlineFields('Deadline',o.due)+orderAlarmField(o.alarmLead)+field('PIC','pic',o.pic)+'</div><div><button class="btn secondary small" type="submit">Perbarui status</button></div></form>'+(o.balance>0&&o.status!=='Batal'?'<form id="payForm" class="stack"><h3>Tambah pembayaran</h3><div class="form-grid">'+field('Nominal','amount',o.balance,'number',true)+field('Catatan','note','Pelunasan')+'</div><div><button class="btn small" type="submit">Catat pembayaran</button></div></form>':'')+'<div><small>Catatan: '+esc(o.notes||'—')+'</small></div></div>');
+ showModal(o.invoice,'<div class="stack"><div class="flex between"><div><strong>'+esc(o.customerName)+'</strong><br><small>'+esc(o.customerPhone||'Tanpa nomor WA')+' · '+date(o.createdAt)+'</small></div><div id="detailStatus">'+statusBadge(o.status)+' '+payBadge(o)+'</div></div>'+itemTable+'<div class="totalbox"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair"><strong>Total</strong><strong>'+rp(o.total)+'</strong></div><div class="pair"><span>Dibayar</span>'+rp(o.paid)+'</div><div class="pair"><strong>Sisa bayar</strong><span class="amount">'+rp(o.balance)+'</span></div></div>'+paymentDetail(o)+trackingControls(o)+'<div class="flex"><button class="btn" data-act="invoice" data-id="'+esc(id)+'">Cetak / PDF invoice</button><button class="btn green" data-act="wa" data-id="'+esc(id)+'" data-kind="confirm">Konfirmasi WhatsApp</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="ready">Pesanan siap</button><button class="btn secondary" data-act="wa" data-id="'+esc(id)+'" data-kind="bill">Pengingat bayar</button><button class="btn secondary" data-act="editOrder" data-id="'+esc(id)+'">Edit transaksi</button><button class="btn danger" data-act="archive" data-kind="orders" data-id="'+esc(id)+'">Hapus pesanan</button></div><form id="statusForm" class="stack"><h3>Pengerjaan</h3><div class="form-grid"><label>Status<select name="status">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+deadlineFields('Deadline',o.due)+orderAlarmField(o.alarmLead)+field('PIC','pic',o.pic)+'</div><div><button class="btn secondary small" type="submit">Perbarui status</button></div></form>'+(o.balance>0&&o.status!=='Batal'?'<form id="payForm" class="stack"><h3>Tambah pembayaran</h3><div class="form-grid">'+field('Nominal','amount',o.balance,'number',true)+paymentMethodField('Metode pembayaran','method',o.paymentMethod||'Tunai','',true)+field('Catatan','note','Pelunasan')+'</div><div><button class="btn small" type="submit">Catat pembayaran</button></div></form>':'')+'<div><small>Catatan: '+esc(o.notes||'—')+'</small></div></div>');
  $('statusForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));try{d.due=toDue(d);}catch(err){toast(err.message,true);return;}mutate('updateOrder',{id,...d},'Status diperbarui.',()=>{go(view);detail(id);});};
  if($('payForm'))$('payForm').onsubmit=e=>{e.preventDefault();mutate('addPayment',{id,...Object.fromEntries(new FormData(e.target))},'Pembayaran dicatat.',()=>{go(view);detail(id);});};
 }
-function invoice(id){const o=state.orders.find(x=>x.id===id),c=state.settings;if(!o)return;$('printArea').innerHTML='<article class="invoice"><div class="flex between"><div><h1 style="color:'+esc(c.color||'#2563eb')+'">'+esc(c.name)+'</h1><p>'+esc(c.address)+'</p><p>'+esc(c.phone)+'</p></div><div><h1>INVOICE</h1><strong>'+esc(o.invoice)+'</strong><p>'+date(o.createdAt)+'</p>'+payBadge(o)+'</div></div><hr><div class="flex between"><div><small>Ditagihkan kepada</small><h2>'+esc(o.customerName)+'</h2><p>'+esc(o.customerAddress)+'</p><p>'+esc(o.customerPhone)+'</p></div><div><small>Deadline pengerjaan</small><p>'+date(o.due)+'</p></div></div><hr>'+table(['Produk / jasa','Jumlah','Harga satuan','Subtotal'],o.items.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.qty)+' '+esc(i.unit)+'</td><td class="money">'+rp(i.price)+'</td><td class="money">'+rp(i.subtotal)+'</td></tr>').join(''))+'<div class="summary"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair total"><span>Total</span>'+rp(o.total)+'</div><div class="pair"><span>Terbayar</span>'+rp(o.paid)+'</div><div class="pair total"><span>Sisa bayar</span>'+rp(o.balance)+'</div></div><p style="white-space:pre-wrap;margin-top:15px">'+esc(c.bank||'')+'</p><p style="margin-top:12px">'+esc(o.notes||'')+'</p><footer>Terima kasih telah mempercayakan kebutuhan Anda kepada '+esc(c.name)+'.</footer></article>';window.print();}
-function whatsapp(id,kind){const o=state.orders.find(x=>x.id===id);if(!o)return;let phone=String(o.customerPhone||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);if(phone.length<8){toast('Nomor WhatsApp pelanggan belum valid.',true);return;}const c=state.settings;let msg='Halo '+o.customerName+',\n\n'+(kind==='ready'?'Pesanan Anda sudah siap diambil.':kind==='bill'?'Berikut pengingat sisa pembayaran pesanan Anda.':'Mohon konfirmasi rincian pesanan Anda.')+'\n\n'+o.invoice+'\n'+o.items.map(i=>'- '+i.name+' × '+i.qty+' '+i.unit+' @ '+rp(i.price)).join('\n')+'\n\nTotal: '+rp(o.total)+'\nTerbayar: '+rp(o.paid)+'\nSisa bayar: '+rp(o.balance)+(o.due?'\nDeadline: '+date(o.due):'')+'\n\nTerima kasih,\n'+c.name;window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');}
+function invoice(id){const o=state.orders.find(x=>x.id===id),c=state.settings;if(!o)return;$('printArea').innerHTML='<article class="invoice"><div class="flex between"><div><h1 style="color:'+esc(c.color||'#2563eb')+'">'+esc(c.name)+'</h1><p>'+esc(c.address)+'</p><p>'+esc(c.phone)+'</p></div><div><h1>INVOICE</h1><strong>'+esc(o.invoice)+'</strong><p>'+date(o.createdAt)+'</p>'+payBadge(o)+'</div></div><hr><div class="flex between"><div><small>Ditagihkan kepada</small><h2>'+esc(o.customerName)+'</h2><p>'+esc(o.customerAddress)+'</p><p>'+esc(o.customerPhone)+'</p></div><div><small>Deadline pengerjaan</small><p>'+date(o.due)+'</p></div></div><hr>'+table(['Produk / jasa','Jumlah','Harga satuan','Subtotal'],o.items.map(i=>'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.qty)+' '+esc(i.unit)+'</td><td class="money">'+rp(i.price)+'</td><td class="money">'+rp(i.subtotal)+'</td></tr>').join(''))+'<div class="summary"><div class="pair"><span>Subtotal</span>'+rp(o.subtotal)+'</div><div class="pair"><span>Diskon</span>'+rp(o.discount)+'</div><div class="pair total"><span>Total</span>'+rp(o.total)+'</div><div class="pair"><span>Terbayar</span>'+rp(o.paid)+'</div><div class="pair total"><span>Sisa bayar</span>'+rp(o.balance)+'</div></div><p style="white-space:pre-wrap;margin-top:15px">'+esc(invoicePaymentInfo(o,c))+'</p><p style="margin-top:12px">'+esc(o.notes||'')+'</p><footer>Terima kasih telah mempercayakan kebutuhan Anda kepada '+esc(c.name)+'.</footer></article>';window.print();}
+function whatsapp(id,kind){
+ const o=state.orders.find(x=>x.id===id);if(!o)return;
+ let phone=String(o.customerPhone||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);
+ if(phone.length<8){toast('Nomor WhatsApp pelanggan belum valid.',true);return;}
+ if(kind==='ready'&&!['Siap','Selesai'].includes(o.status)){toast('Ubah status pesanan menjadi Siap atau Selesai terlebih dahulu.',true);return;}
+ if(!o.trackingKey){if(confirm('Aktifkan link pelacakan untuk pelanggan ini?'))mutate('shareTracking',{id,mode:'enable'},'Link aktif. Pilih tombol WhatsApp kembali.',()=>{go(view);detail(id);});return;}
+ const msg=whatsappMessage(o,state.settings,kind);
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+}
+function whatsappMessage(o,c,kind){
+ const opening=kind==='ready'?(o.status==='Selesai'?'*Pesanan sudah selesai.*':'*Pesanan sudah siap diambil.*'):kind==='bill'?(o.balance>0?'*Pengingat sisa pembayaran pesanan Anda.*':'*Pembayaran sudah lunas.*'):'*Konfirmasi rincian pesanan Anda.*';
+ let msg='Halo '+o.customerName+',\n\n'+opening+'\n\n*No. invoice:* '+o.invoice+'\n*Status pesanan:* '+statusLabel(o.status)+'\n\n'+o.items.map(i=>'- '+i.name+' × '+i.qty+' '+i.unit+' @ '+rp(i.price)).join('\n')+'\n\n*Total:* '+rp(o.total)+'\n*Terbayar:* '+rp(o.paid)+'\n*Sisa bayar:* '+rp(o.balance)+(o.due?'\n*Deadline:* '+date(o.due):'');
+ const link=trackingLink(o),m=o.paymentMethod||'';
+ if(o.status==='Batal'){msg+='\n\n*Pesanan dibatalkan.*';}
+ else if(o.balance<=0){msg+='\n\n*Pembayaran lunas.*';}
+ else if(m==='Transfer'){
+  msg+='\n\n*Metode pembayaran: Transfer bank*';
+  if(c.bankName&&c.bankAccountName&&c.bankAccountNo)msg+='\n*Bank:* '+c.bankName+'\n*Atas nama:* '+c.bankAccountName+'\n*No. rekening:* '+c.bankAccountNo;
+  else msg+='\nMohon hubungi penjual untuk informasi rekening.';
+ }
+ else if(m==='QRIS'){const pay=safeHttps(o.qrisPaymentUrl||c.qrisUrl);msg+='\n\n*Metode pembayaran: QRIS*';if(pay||safeQrisImage(c.qrisImage))msg+='\n*Link pembayaran QRIS:* '+(pay||link)+'\nPembayaran dikonfirmasi oleh penjual.';else msg+='\nMohon hubungi penjual untuk informasi QRIS.';}
+ else if(m==='Tunai')msg+='\n\n*Metode pembayaran: Tunai*\nSilakan bayar langsung kepada penjual.';
+ else msg+='\n\n*Metode pembayaran:* Belum ditentukan.';
+ msg+='\n\n*Pantau progres pesanan:*\n'+link+'\n\nTerima kasih,\n'+c.name;
+ return msg;
+}
 function csv(){const safe=x=>{let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const rows=[['Invoice','Pelanggan','Tanggal','Deadline','Status','Total','Terbayar','Piutang'],...liveOrders().map(o=>[o.invoice,o.customerName,date(o.createdAt),date(o.due),o.status,o.total,o.paid,o.balance])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='kitorder-laporan.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function remind(){if(!$('app').hidden&&'Notification'in window&&Notification.permission==='granted'){dueSoon().forEach(o=>{let id=o.id+'_'+(Date.parse(o.due)<Date.now()?'late':'soon');if(!notified.has(id)){notified.add(id);new Notification('KitOrder: '+(Date.parse(o.due)<Date.now()?'Pesanan terlambat':'Deadline mendekat'),{body:o.invoice+' · '+o.customerName+' · '+date(o.due)});}})}}
 document.addEventListener('click',async e=>{
@@ -663,6 +770,9 @@ document.addEventListener('click',async e=>{
  if(a==='adminStatus'&&ADMIN_PORTAL&&accountRole==='admin'&&!busy){const active=b.dataset.active==='true';if(!confirm(active?'Aktifkan akun pengguna ini?':'Nonaktifkan akun ini dan hentikan sesi aktifnya?'))return;busy=true;loading(true,'Menyimpan status...');try{await api('authSetUserStatus',{id:id,active:active});toast('Status akun diperbarui.');renderPlatform();}catch(err){toast(err.message,true);}finally{busy=false;loading(false);}return;}
  if(a==='adminSecurity'&&ADMIN_PORTAL&&accountRole==='admin'){if(!confirm('Keluar dari sesi dan atur ulang password atau PIN?'))return;try{await api('authLogout');}catch(_){}localLogout();authSwitch('adminOtpRequest');return;}
  if(a==='refresh'&&!busy){if((view==='new'||view==='settings'||!$('modal').hidden)&&!confirm('Muat ulang? Perubahan yang belum disimpan akan hilang.'))return;busy=true;clearReads();loading(true);try{if(workMode==='platform')go(view);else{await loadWorkspaceList();await refresh();closeModal();go(view);refreshAlarms();}toast('Data diperbarui.');}catch(err){toast(err.message,true);}finally{loading(false);busy=false;}}
+ if(a==='shareTracking'){await mutate('shareTracking',{id,mode:'enable'},'Link pelacakan aktif.',()=>{go(view);detail(id);});return;}
+ if(a==='rotateTracking'||a==='disableTracking'){if(!confirm(a==='rotateTracking'?'Buat tautan baru? Tautan lama tidak bisa digunakan lagi.':'Nonaktifkan link pelanggan?'))return;await mutate('shareTracking',{id,mode:a==='rotateTracking'?'rotate':'disable'},a==='rotateTracking'?'Link baru dibuat.':'Link dinonaktifkan.',()=>{go(view);detail(id);});return;}
+ if(a==='copyTracking'){const o=getActiveRecord('orders',id);if(o&&o.trackingKey)copyText(trackingLink(o),'Link disalin.');return;}
  if(a==='editOrder'){editOrder(id);return;}
  if(a==='archive'){confirmArchive(b.dataset.kind,id);return;}
  if(a==='archiveConfirm'){await mutate('archiveRecord',{kind:b.dataset.kind,id},'Data dipindahkan ke Sampah.');return;}
@@ -681,9 +791,11 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy){closeModal();if($('sidebar').classList.contains('mobile-open'))closeSidebar();}});
 document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!busy)closeModal()});
 $('workspaceSelect').addEventListener('change',e=>switchWorkspace(e.target.value));
-setInterval(remind,60000);setInterval(refreshAlarms,60000);setInterval(checkAlarm,5000);
-setupV5();
-const saved=sessionStorage.getItem(SESSION_KEY);if(COOKIE_AUTH){sessionStorage.removeItem(SESSION_KEY);signIn('cookie',true);}else if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem(SESSION_KEY);
+if(TRACK_MODE){startTracking();}else{
+ setInterval(remind,60000);setInterval(refreshAlarms,60000);setInterval(checkAlarm,5000);setupV5();
+ const saved=sessionStorage.getItem(SESSION_KEY);if(COOKIE_AUTH){sessionStorage.removeItem(SESSION_KEY);signIn('cookie',true);}else if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem(SESSION_KEY);
+}
+window.addEventListener('hashchange',()=>{const tracking=!ADMIN_PORTAL&&String(location.hash||'').startsWith('#track=');if(tracking||TRACK_MODE)location.reload();});
 </script>
 </body>
 </html>
