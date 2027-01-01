@@ -31,7 +31,7 @@ export async function onRequest({request}){
   const out=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,data,tenant,key:PUBLIC.has(action)?'':token}),redirect:'follow'});
   if(!out.ok)throw Error('backend');
   const result=await out.json();
-  if(action==='authLogout')return reply({ok:true,data:{loggedOut:true}},200,clearCookie());
+  if(action==='authLogout'&&(result.ok||/Sesi (tidak valid|berakhir)/i.test(result.error||'')))return reply({ok:true,data:{loggedOut:true}},200,clearCookie());
   if(!result.ok)return reply({ok:false,error:String(result.error||'Permintaan gagal.').slice(0,250)},200,action==='authMe'&&/Sesi (tidak valid|berakhir)/i.test(result.error||'')?clearCookie():undefined);
   if(LOGIN.has(action)){
    const session=result.data||{},k=session.key;
@@ -39,6 +39,10 @@ export async function onRequest({request}){
    const max=Math.min(30*86400,Math.max(0,Math.floor((session.expires-Date.now())/1000)));
    const cookie=COOKIE+'='+k+'; Path=/; Secure; HttpOnly; SameSite=Strict'+(data.remember===true?'; Max-Age='+max:'');
    return reply({ok:true,data:{cookie:true,role:'owner',expires:session.expires}},200,cookie);
+  }
+  if(action==='authMe'&&result.data?.role==='owner'&&result.data.remember===true&&Number.isFinite(result.data.sessionExpires)){
+   const max=Math.min(30*86400,Math.max(0,Math.floor((result.data.sessionExpires-Date.now())/1000)));
+   if(max>0)return reply({ok:true,data:result.data},200,COOKIE+'='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+max);
   }
   return reply({ok:true,data:result.data});
  }catch(_){return reply({ok:false,error:'Layanan backend belum dapat dihubungi. Coba lagi.'},200);}
