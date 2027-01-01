@@ -3,7 +3,7 @@
 const API='https://script.google.com/macros/s/AKfycbxd85KT62-LLLNslipiOKZ0qyZS9SlnIkc3duXMHqeC9QNmyt_PRsM1u9OUJUjkD2U/exec';
 const COOKIE='__Host-kitorder_session';
 const PUBLIC=new Set(['authPublicConfig','authOwnerSalt','authOwnerLogin','authOwnerRequest','authOwnerSet','trackOrder']);
-const PRIVATE=new Set(['authMe','authLogout','authWorkspaceList','authWorkspaceCreate','authWorkspaceArchive','authWorkspaceRestore','authWorkspacePurge','authReminderList','authPushStatus','authPushSave','authPushRemove','authPushTest','list','listTrash','archiveRecord','restoreRecord','shareTracking','saveSettings','saveOrder','editOrder','updateOrder','addPayment','saveCustomer','saveProduct']);
+const PRIVATE=new Set(['authMe','authLogout','authWorkspaceList','authWorkspaceCreate','authWorkspaceArchive','authWorkspaceRestore','authWorkspacePurge','authReminderList','authPushStatus','authPushSave','authPushRemove','authPushTest','list','listTrash','archiveRecord','restoreRecord','shareTracking','getQrisImage','saveSettings','saveOrder','editOrder','updateOrder','addPayment','saveCustomer','saveProduct']);
 const LOGIN=new Set(['authOwnerLogin','authOwnerSet']);
 function reply(body,status=200,cookie){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'};
@@ -21,7 +21,7 @@ export async function onRequest({request}){
  const origin=new URL(request.url).origin;
  if(request.headers.get('Origin')!==origin||!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))return reply({ok:false,error:'Permintaan lintas situs ditolak.'},403);
  if(!['same-origin',null].includes(request.headers.get('Sec-Fetch-Site')))return reply({ok:false,error:'Permintaan lintas situs ditolak.'},403);
- let input;try{const raw=await request.text();if(raw.length>160000)throw Error();input=JSON.parse(raw);}catch{return reply({ok:false,error:'Permintaan tidak valid.'},400);}
+ let input;try{const raw=await request.text();if(raw.length>1100000)throw Error();input=JSON.parse(raw);if(input?.action!=='saveSettings'&&raw.length>160000)throw Error();}catch{return reply({ok:false,error:'Permintaan tidak valid.'},400);}
  const action=input?.action, data=input?.data&&typeof input.data==='object'&&!Array.isArray(input.data)?input.data:{},tenant=typeof input?.tenant==='string'?input.tenant:'';
  if(!PUBLIC.has(action)&&!PRIVATE.has(action))return reply({ok:false,error:'Aksi tidak tersedia.'},400);
  const token=readCookie(request);
