@@ -77,16 +77,31 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
 .password-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .password-toggle svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
 .password-wrap>input::-ms-reveal,.password-wrap>input::-ms-clear{display:none}
+/* Initial session restoration prevents a flash of the login form. */
+.session-restore{min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--bg)}
+.session-restore-card{width:min(420px,100%);background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.session-restore-card .brand{margin-bottom:10px}.session-restore-card h2{font-size:20px}
+.session-restore-spinner{width:38px;height:38px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:restore-spin .75s linear infinite}
+@keyframes restore-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.session-restore-spinner{animation:none}}
 </style>
 </head>
 <body>
 <main id="trackingPage" class="tracking-page" hidden><div class="tracking-wrap"><div class="brand tracking-brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><div id="trackingContent" role="status" aria-live="polite"></div></div></main>
-<section id="login" class="login">
+<main id="sessionRestore" class="session-restore">
+ <section class="session-restore-card" aria-live="polite">
+  <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
+  <div id="sessionRestoreSpinner" class="session-restore-spinner" aria-hidden="true"></div>
+  <h2 id="sessionRestoreTitle">Membuka KitOrder</h2>
+  <p id="sessionRestoreText" class="muted">Memeriksa sesi login dan memuat workspace Anda.</p>
+  <button class="btn" type="button" id="sessionRestoreRetry" hidden>Coba lagi</button>
+ </section>
+</main>
+<section id="login" class="login" hidden>
   <aside class="login-info">
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
     <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 5.2.2</small>
+    <small style="color:#b7c7de">KitOrder · Versi 5.2.3</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
@@ -103,7 +118,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="sidebar-head"><div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><button class="sidebar-close" data-act="menuClose" aria-label="Tutup sidebar" title="Tutup sidebar">×</button></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <div class="workspace-tools" id="workspaceTools" hidden><select id="workspaceSelect" aria-label="Pilih usaha"></select><button class="btn secondary small" id="alarmToggleSide" data-act="alarmToggle">🔕 Aktifkan alarm</button></div><nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2.2</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2.3</footer>
   </aside>
   <section><header class="top"><div class="flex"><button id="sidebarToggle" class="btn secondary small mobile-menu" data-act="menu" aria-controls="sidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex top-actions"><span class="online" id="connectionStatus" role="status"><span class="dot"></span><span>Terhubung</span></span><button class="btn secondary small theme-toggle" data-act="theme" id="themeToggle" title="Mode gelap" aria-label="Aktifkan mode gelap">☾</button><button class="btn secondary small install-top" id="installTop" data-act="install" hidden>Pasang</button><button class="btn secondary small" data-act="refresh" aria-label="Muat ulang" title="Muat ulang">↻ <span class="refresh-label">Muat ulang</span></button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section><nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama"></nav>
@@ -301,7 +316,7 @@ function showAnnouncement(){if(ADMIN_PORTAL)return;const msg=String(publicConfig
 function loadPublicConfig(){if(!ADMIN_PORTAL)api('authPublicConfig').then(c=>{publicConfig=c;showAnnouncement();if(!$('login').hidden&&authStage==='ownerLogin'&&!busy&&!$('authFields').querySelector('input')?.value)authSwitch('ownerLogin');}).catch(()=>{});}
 
 function rememberField(){
- return COOKIE_AUTH?'<label class="remember-field"><input type="checkbox" name="remember" checked> Ingat login selama 30 hari di perangkat ini</label>':'<p class="hint">Untuk ingat login 30 hari, buka <a href="https://kitorder.pages.dev">kitorder.pages.dev</a>.</p>';
+ return COOKIE_AUTH?'<label class="remember-field"><input type="checkbox" name="remember" checked> Tetap masuk di perangkat ini (30 hari)</label><p class="hint">Menutup aplikasi atau memuat ulang halaman tidak mengakhiri sesi. Gunakan Keluar di perangkat bersama.</p>':'<p class="hint">Untuk ingat login 30 hari, buka <a href="https://kitorder.pages.dev">kitorder.pages.dev</a>.</p>';
 }
 function randomSalt(){return [...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');}
 async function passwordProof(password,salt){
@@ -351,12 +366,35 @@ function authSwitch(stage){
 function loginError(err){$('loginError').textContent=err.message||String(err);$('loginError').hidden=false;}
 function localLogout(){
  clearReads();listControls.clear();lastSync=0;key='';accountRole='';workspaceId='';workspaces=[];backgroundEnabled=false;resetAlarm();sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY+'_workspace');workMode=ADMIN_PORTAL?'platform':'merchant';
- state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]};notified.clear();closeModal();closeMobileSidebar();$('app').hidden=true;$('login').hidden=false;authSwitch(defaultStage);
+ state={settings:{name:'KitOrder'},orders:[],customers:[],products:[]};notified.clear();closeModal();closeMobileSidebar();resumeKey='';$('sessionRestore').hidden=true;$('app').hidden=true;$('login').hidden=false;authSwitch(defaultStage);
+}
+let resumeKey='';
+function isInvalidSession(err){return /^(Sesi (tidak valid|berakhir)\.|Akun ini tidak memiliki akses ke portal tersebut\.)/i.test(String(err&&err.message||''));}
+function showSessionRestore(k,err){
+ resumeKey=k;$('login').hidden=true;$('app').hidden=true;$('sessionRestore').hidden=false;
+ $('sessionRestoreSpinner').hidden=!!err;$('sessionRestoreRetry').hidden=!err;
+ $('sessionRestoreTitle').textContent=err?'Sesi belum bisa dimuat':'Membuka KitOrder';
+ $('sessionRestoreText').textContent=err?'Koneksi atau server sedang bermasalah. Sesi tidak dihapus. Coba lagi saat koneksi tersedia.':'Memeriksa sesi login dan memuat workspace Anda.';
 }
 async function completeSession(k){
- clearReads();listControls.clear();key=k.trim();const me=await api('authMe');if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');accountRole=me.role;workspaces=Array.isArray(me.workspaces)?me.workspaces:await api('authWorkspaceList');selectWorkspaceDefault(sessionStorage.getItem(SESSION_KEY+'_workspace'));await refresh();if(!COOKIE_AUTH)sessionStorage.setItem(SESSION_KEY,key);else sessionStorage.removeItem(SESSION_KEY);$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':workspaceId?'dashboard':'workspaces');loadPublicConfig();refreshBackgroundStatus();
+ clearReads();listControls.clear();key=k.trim();const me=await api('authMe');
+ if((ADMIN_PORTAL&&me.role!=='admin')||(!ADMIN_PORTAL&&me.role!=='owner'))throw Error('Akun ini tidak memiliki akses ke portal tersebut.');
+ accountRole=me.role;
+ // Once authenticated, retain the session even if loading workspace data fails.
+ if(!COOKIE_AUTH)sessionStorage.setItem(SESSION_KEY,key);else sessionStorage.removeItem(SESSION_KEY);
+ workspaces=Array.isArray(me.workspaces)?me.workspaces:await api('authWorkspaceList');selectWorkspaceDefault(sessionStorage.getItem(SESSION_KEY+'_workspace'));await refresh();
+ resumeKey='';$('sessionRestore').hidden=true;$('login').hidden=true;$('app').hidden=false;authSwitch(defaultStage);go(ADMIN_PORTAL?'adminhome':workspaceId?'dashboard':'workspaces');loadPublicConfig();refreshBackgroundStatus();
 }
-async function signIn(k,silent=false){if(busy)return;busy=true;if(!silent)loading(true,'Menghubungkan workspace...');try{await completeSession(k);}catch(err){localLogout();if(!silent)loginError(err);}finally{busy=false;loading(false);}}
+async function restoreSession(k,{silent=true}={}){
+ // This is called both by startup and from the login form after successful authentication.
+ showSessionRestore(k,null);try{await completeSession(k);}catch(err){
+  if(isInvalidSession(err)){localLogout();loadPublicConfig();if(!silent)loginError(err);}
+  else showSessionRestore(k,err);
+ }
+}
+async function signIn(k,silent=false){if(busy)return;busy=true;try{await restoreSession(k,{silent});}finally{busy=false;loading(false);}}
+async function finishLogin(k){authSwitch(defaultStage);if(!COOKIE_AUTH&&k?.startsWith('ks_'))sessionStorage.setItem(SESSION_KEY,k);await restoreSession(k,{silent:false});}
+
 function validateNewPassword(pw){if(typeof pw!=='string'||pw.length<8||pw.length>128||!/[a-zA-Z]/.test(pw)||!/[0-9]/.test(pw))throw Error('Gunakan minimal 8 karakter (maksimal 128), berisi huruf dan angka.');}
 async function authSubmit(){
  if(busy)return;const form=$('loginForm');if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form));$('loginError').hidden=true;
@@ -368,7 +406,7 @@ async function authSubmit(){
    if(config.iterations!==600000)throw Error('Versi autentikasi belum sesuai. Muat ulang.');
    const proof=await passwordProof(d.password,config.salt);
    result=await api('authOwnerLogin',{username,proof,remember:COOKIE_AUTH&&d.remember==='on'});
-   await completeSession(COOKIE_AUTH?'cookie':result.key);
+   await finishLogin(COOKIE_AUTH?'cookie':result.key);
   }
   else if(authStage==='ownerRequest'){
    pendingEmail=String(d.email||'').trim().toLowerCase();await api('authOwnerRequest',{email:pendingEmail});authSwitch('ownerVerify');
@@ -378,14 +416,14 @@ async function authSubmit(){
    validateNewPassword(d.password);
    const salt=randomSalt(),proof=await passwordProof(d.password,salt);
    result=await api('authOwnerSet',{email:pendingEmail,username:String(d.username||'').trim().toLowerCase(),code:d.code,businessName:d.businessName,salt,proof,remember:COOKIE_AUTH&&d.remember==='on'});
-   await completeSession(COOKIE_AUTH?'cookie':result.key);
+   await finishLogin(COOKIE_AUTH?'cookie':result.key);
   }
-  else if(authStage==='admin'){result=await api('authAdminLogin',d);if(result.needsReset)authSwitch('adminOtp');else await completeSession(result.key);}
+  else if(authStage==='admin'){result=await api('authAdminLogin',d);if(result.needsReset)authSwitch('adminOtp');else await finishLogin(result.key);}
   else if(authStage==='adminOtpRequest'){await api('authAdminOtp');authSwitch('adminOtp');}
   else if(authStage==='adminOtp'||authStage==='adminPin'){
    if(d.password!==d.confirm)throw Error('Konfirmasi password tidak cocok.');
    validateNewPassword(d.password);
-   result=await api('authAdminReset',{method:authStage==='adminPin'?'pin':'otp',code:d.code,password:d.password,newPin:d.newPin||''});await completeSession(result.key);
+   result=await api('authAdminReset',{method:authStage==='adminPin'?'pin':'otp',code:d.code,password:d.password,newPin:d.newPin||''});await finishLogin(result.key);
   }
  }catch(err){loginError(err);}finally{busy=false;loading(false);}
 }
@@ -395,7 +433,7 @@ $('loginForm').addEventListener('click',async e=>{
  if(b.dataset.auth==='ownerResend'){busy=true;loading(true,'Mengirim OTP...');try{await api('authOwnerRequest',{email:pendingEmail});authSwitch('ownerVerify');}catch(err){loginError(err);}finally{busy=false;loading(false);}}
  else authSwitch(b.dataset.auth);
 });
-if(!TRACK_MODE){authSwitch(defaultStage);loadPublicConfig();}
+if(!TRACK_MODE){authSwitch(defaultStage);}
 
 const sidebarMedia=window.matchMedia('(max-width:700px)');
 const SIDEBAR_KEY='ko_sidebar_collapsed';
@@ -609,17 +647,27 @@ function paymentMethodField(label,name,value,blank='Belum ditentukan',required=f
  return '<label>'+label+'<select name="'+name+'" '+(required?'required':'')+'>'+(blank?'<option value="" '+(!value?'selected':'')+'>'+esc(blank)+'</option>':'')+['Tunai','QRIS','Transfer'].map(m=>'<option value="'+m+'" '+(m===value?'selected':'')+'>'+m+'</option>').join('')+'</select></label>';
 }
 function paymentSettingsFields(c){
- return '<section class="pay-setup stack"><h2>Metode pembayaran</h2><div><h3>Transfer bank</h3><div class="form-grid">'+field('Nama bank','bankName',c.bankName||'')+field('Nama pemilik rekening','bankAccountName',c.bankAccountName||'')+field('Nomor rekening','bankAccountNo',c.bankAccountNo||'')+'</div></div><div><h3>QRIS</h3>'+field('Tautan pembayaran QRIS dari penyedia (opsional)','qrisUrl',c.qrisUrl||'','url')+'<label style="margin-top:12px">Unggah gambar QRIS usaha (PNG, JPG, WebP)<input id="qrisFile" type="file" accept="image/png,image/jpeg,image/webp"></label><img id="qrisPreview" class="track-qr" '+(safeQrisImage(c.qrisImage)?'src="'+esc(c.qrisImage)+'"':'hidden')+' alt="Pratinjau kode QRIS"><div class="flex"><button id="qrisClear" type="button" class="btn secondary small" '+(safeQrisImage(c.qrisImage)?'':'hidden')+'>Hapus gambar QRIS</button></div><p id="qrisHint" class="hint">Unggah kode QRIS merchant milik usaha Anda. Atau, gunakan tautan pembayaran resmi dari penyedia. Coba pindai pratinjau sebelum menyimpan. Konfirmasi pembayaran masih manual.</p></div></section>';
+ return '<section class="pay-setup stack"><h2>Metode pembayaran</h2><div><h3>Transfer bank</h3><div class="form-grid">'+field('Nama bank','bankName',c.bankName||'')+field('Nama pemilik rekening','bankAccountName',c.bankAccountName||'')+field('Nomor rekening','bankAccountNo',c.bankAccountNo||'')+'</div></div><div><h3>QRIS</h3>'+field('Tautan pembayaran QRIS dari penyedia (opsional)','qrisUrl',c.qrisUrl||'','url')+'<label style="margin-top:12px">Unggah gambar QRIS usaha<input id="qrisFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp"><span class="hint">Maksimal 10 MB · PNG, JPG/JPEG, WebP, GIF, atau BMP.</span></label><img id="qrisPreview" class="track-qr" '+(safeQrisImage(c.qrisImage)?'src="'+esc(c.qrisImage)+'"':'hidden')+' alt="Pratinjau kode QRIS"><div class="flex"><button id="qrisClear" type="button" class="btn secondary small" '+(safeQrisImage(c.qrisImage)?'':'hidden')+'>Hapus gambar QRIS</button></div><p id="qrisHint" class="hint">Unggah kode QRIS merchant milik usaha Anda. Atau, gunakan tautan pembayaran resmi dari penyedia. Coba pindai pratinjau sebelum menyimpan. Konfirmasi pembayaran masih manual.</p></div></section>';
+}
+async function qrisInputMime(file){
+ if(!file||!Number.isFinite(file.size)||file.size<=0||file.size>10*1024*1024)throw Error('Pilih file gambar QRIS maksimal 10 MB.');
+ const h=new Uint8Array(await file.slice(0,16).arrayBuffer()),ascii=(a,b)=>String.fromCharCode(...h.slice(a,b));
+ if(h.length>=8&&[137,80,78,71,13,10,26,10].every((v,i)=>h[i]===v))return 'image/png';
+ if(h.length>=3&&h[0]===255&&h[1]===216&&h[2]===255)return 'image/jpeg';
+ if(h.length>=12&&ascii(0,4)==='RIFF'&&ascii(8,12)==='WEBP')return 'image/webp';
+ if(h.length>=6&&['GIF87a','GIF89a'].includes(ascii(0,6)))return 'image/gif';
+ if(h.length>=2&&ascii(0,2)==='BM')return 'image/bmp';
+ throw Error('Format gambar tidak didukung. Pilih PNG, JPG/JPEG, WebP, GIF, atau BMP.');
 }
 async function readQrisImage(file){
- if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>10*1024*1024)throw Error('Pilih gambar PNG/JPG/WebP maksimal 10 MB.');
- const raw=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(Error('Gambar tidak dapat dibaca.'));fr.readAsDataURL(file);});
+ const mime=await qrisInputMime(file),blob=file.type===mime?file:new Blob([file],{type:mime});
+ const raw=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(Error('Gambar tidak dapat dibaca.'));fr.readAsDataURL(blob);});
  if(safeQrisImage(raw))return raw;
  const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Gambar tidak dapat dibuka.'));i.src=raw;});
  const cv=document.createElement('canvas'),cx=cv.getContext('2d');
  for(const size of [768,640,512,400]){
   const scale=Math.min(1,size/Math.max(img.width,img.height));cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
-  for(const data of [cv.toDataURL('image/png'),cv.toDataURL('image/jpeg',0.92)])if(safeQrisImage(data))return data;
+  for(const data of [cv.toDataURL('image/png'),cv.toDataURL('image/jpeg',0.94),cv.toDataURL('image/jpeg',0.84),cv.toDataURL('image/jpeg',0.72)])if(safeQrisImage(data))return data;
  }
  throw Error('Gambar terlalu besar. Potong gambar hingga hanya area QRIS, atau gunakan tautan pembayaran.');
 }
@@ -674,7 +722,7 @@ async function loadTracking(manual=false){
  finally{trackBusy=false;const b=$('reloadTrack');if(b)b.disabled=false;}
 }
 function startTracking(){
- $('login').hidden=true;$('app').hidden=true;$('trackingPage').hidden=false;$('trackingContent').innerHTML='<section class="track-card"><p>Memuat status pesanan…</p></section>';
+ $('sessionRestore').hidden=true;$('login').hidden=true;$('app').hidden=true;$('trackingPage').hidden=false;$('trackingContent').innerHTML='<section class="track-card"><p>Memuat status pesanan…</p></section>';
  document.title='Pantau pesanan · KitOrder';loadTracking();setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadTracking()},45000);
 }
 function field(label,name,value='',type='text',required=false){return '<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(value??'')+'" '+(required?'required':'')+(type==='number'?' min="0" step="any"':'')+'></label>'}
@@ -817,7 +865,13 @@ document.querySelector('#modal').addEventListener('click',e=>{if(e.target.id==='
 $('workspaceSelect').addEventListener('change',e=>switchWorkspace(e.target.value));
 if(TRACK_MODE){startTracking();}else{
  setInterval(remind,60000);setInterval(refreshAlarms,60000);setInterval(checkAlarm,5000);setupV5();
- const saved=sessionStorage.getItem(SESSION_KEY);if(COOKIE_AUTH){sessionStorage.removeItem(SESSION_KEY);signIn('cookie',true);}else if(saved&&saved.startsWith('ks_'))signIn(saved);else sessionStorage.removeItem(SESSION_KEY);
+ $('sessionRestoreRetry').onclick=()=>{if(resumeKey&&!busy)signIn(resumeKey,true);};
+ window.addEventListener('online',()=>{if(resumeKey&&!busy&&!$('sessionRestore').hidden)signIn(resumeKey,true);});
+ const saved=sessionStorage.getItem(SESSION_KEY);
+ if(COOKIE_AUTH){sessionStorage.removeItem(SESSION_KEY);signIn('cookie',true);}
+ else if(saved&&saved.startsWith('ks_'))signIn(saved,true);
+ else{sessionStorage.removeItem(SESSION_KEY);$('sessionRestore').hidden=true;$('login').hidden=false;loadPublicConfig();}
+
 }
 window.addEventListener('hashchange',()=>{const tracking=!ADMIN_PORTAL&&String(location.hash||'').startsWith('#track=');if(tracking||TRACK_MODE)location.reload();});
 </script>
