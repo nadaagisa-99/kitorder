@@ -101,7 +101,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
     <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 5.2.4</small>
+    <small style="color:#b7c7de">KitOrder · Versi 5.2.5</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
@@ -118,7 +118,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="sidebar-head"><div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><button class="sidebar-close" data-act="menuClose" aria-label="Tutup sidebar" title="Tutup sidebar">×</button></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <div class="workspace-tools" id="workspaceTools" hidden><select id="workspaceSelect" aria-label="Pilih usaha"></select><button class="btn secondary small" id="alarmToggleSide" data-act="alarmToggle">🔕 Aktifkan alarm</button></div><nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2.4</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2.5</footer>
   </aside>
   <section><header class="top"><div class="flex"><button id="sidebarToggle" class="btn secondary small mobile-menu" data-act="menu" aria-controls="sidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex top-actions"><span class="online" id="connectionStatus" role="status"><span class="dot"></span><span>Terhubung</span></span><button class="btn secondary small theme-toggle" data-act="theme" id="themeToggle" title="Mode gelap" aria-label="Aktifkan mode gelap">☾</button><button class="btn secondary small install-top" id="installTop" data-act="install" hidden>Pasang</button><button class="btn secondary small" data-act="refresh" aria-label="Muat ulang" title="Muat ulang">↻ <span class="refresh-label">Muat ulang</span></button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section><nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama"></nav>
@@ -819,7 +819,7 @@ function whatsappMessage(o,c,kind){
   if(c.bankName&&c.bankAccountName&&c.bankAccountNo)msg+='\n*Bank:* '+c.bankName+'\n*Atas nama:* '+c.bankAccountName+'\n*No. rekening:* '+c.bankAccountNo;
   else msg+='\nMohon hubungi penjual untuk informasi rekening.';
  }
- else if(m==='QRIS'){const pay=safeHttps(o.qrisPaymentUrl||c.qrisUrl);msg+='\n\n*Metode pembayaran: QRIS*';if(pay||hasQrisImage(c))msg+='\n*Link pembayaran QRIS:* '+(pay||link)+'\nPembayaran dikonfirmasi oleh penjual.';else msg+='\nMohon hubungi penjual untuk informasi QRIS.';}
+ else if(m==='QRIS'){const pay=safeHttps(o.qrisPaymentUrl||c.qrisUrl);msg+='\n\n*Metode pembayaran: QRIS*';if(pay||hasQrisImage(c))msg+='\nInformasi pembayaran tersedia pada tautan progres pesanan di bawah. Pembayaran dikonfirmasi oleh penjual.';else msg+='\nMohon hubungi penjual untuk informasi QRIS.';}
  else if(m==='Tunai')msg+='\n\n*Metode pembayaran: Tunai*\nSilakan bayar langsung kepada penjual.';
  else msg+='\n\n*Metode pembayaran:* Belum ditentukan.';
  msg+='\n\n*Pantau progres pesanan:*\n'+link+'\n\nTerima kasih,\n'+c.name;
