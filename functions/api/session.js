@@ -2,8 +2,8 @@
 // Never return a session token in the response body or cache user data.
 const API='https://script.google.com/macros/s/AKfycbxd85KT62-LLLNslipiOKZ0qyZS9SlnIkc3duXMHqeC9QNmyt_PRsM1u9OUJUjkD2U/exec';
 const COOKIE='__Host-kitorder_session';
-const PUBLIC=new Set(['authPublicConfig','authOwnerSalt','authOwnerLogin','authOwnerRequest','authOwnerSet']);
-const PRIVATE=new Set(['authMe','authLogout','authWorkspaceList','authWorkspaceCreate','authWorkspaceArchive','authWorkspaceRestore','authWorkspacePurge','authReminderList','authPushStatus','authPushSave','authPushRemove','authPushTest','list','listTrash','archiveRecord','restoreRecord','saveSettings','saveOrder','editOrder','updateOrder','addPayment','saveCustomer','saveProduct']);
+const PUBLIC=new Set(['authPublicConfig','authOwnerSalt','authOwnerLogin','authOwnerRequest','authOwnerSet','trackOrder']);
+const PRIVATE=new Set(['authMe','authLogout','authWorkspaceList','authWorkspaceCreate','authWorkspaceArchive','authWorkspaceRestore','authWorkspacePurge','authReminderList','authPushStatus','authPushSave','authPushRemove','authPushTest','list','listTrash','archiveRecord','restoreRecord','shareTracking','saveSettings','saveOrder','editOrder','updateOrder','addPayment','saveCustomer','saveProduct']);
 const LOGIN=new Set(['authOwnerLogin','authOwnerSet']);
 function reply(body,status=200,cookie){
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff'};
