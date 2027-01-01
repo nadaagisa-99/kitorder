@@ -101,7 +101,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div>
     <div><h1 id="loginHeroTitle">Semua pesanan.<br>Satu tempat.</h1><p id="loginHeroCopy">Kelola pelanggan, pesanan, invoice, dan pembayaran dengan efisien. Pantau deadline dan hubungkan pesanan ke WhatsApp.</p></div>
     <div class="features" id="loginFeatures"><span><i>✓</i> Data usaha tersimpan secara terpusat</span><span><i>✓</i> Konfirmasi order dan invoice</span><span><i>✓</i> Pengingat deadline pengerjaan</span></div>
-    <small style="color:#b7c7de">KitOrder · Versi 5.2.3</small>
+    <small style="color:#b7c7de">KitOrder · Versi 5.2.4</small>
   </aside>
   <section class="login-form">
     <form id="loginForm" novalidate>
@@ -118,7 +118,7 @@ html[data-theme=dark] .invoice td{border-color:#dae2ed}
     <div class="sidebar-head"><div class="brand"><span class="logo">K</span><span>Kit<b>Order</b></span></div><button class="sidebar-close" data-act="menuClose" aria-label="Tutup sidebar" title="Tutup sidebar">×</button></div>
     <div class="workspace"><span class="avatar" id="avatar">K</span><div><strong id="businessName">KitOrder</strong><small id="businessType">Workspace</small></div></div>
     <div class="workspace-tools" id="workspaceTools" hidden><select id="workspaceSelect" aria-label="Pilih usaha"></select><button class="btn secondary small" id="alarmToggleSide" data-act="alarmToggle">🔕 Aktifkan alarm</button></div><nav class="nav" id="nav"></nav><div class="spacer"></div>
-    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2.3</footer>
+    <button class="btn secondary" data-act="logout">Keluar</button><footer>KitOrder v5.2.4</footer>
   </aside>
   <section><header class="top"><div class="flex"><button id="sidebarToggle" class="btn secondary small mobile-menu" data-act="menu" aria-controls="sidebar" aria-expanded="true" aria-label="Tutup sidebar" title="Tutup sidebar">☰</button><span class="path"><span id="portalLabel">Workspace</span> / <strong id="crumb">Dashboard</strong></span></div><div class="flex top-actions"><span class="online" id="connectionStatus" role="status"><span class="dot"></span><span>Terhubung</span></span><button class="btn secondary small theme-toggle" data-act="theme" id="themeToggle" title="Mode gelap" aria-label="Aktifkan mode gelap">☾</button><button class="btn secondary small install-top" id="installTop" data-act="install" hidden>Pasang</button><button class="btn secondary small" data-act="refresh" aria-label="Muat ulang" title="Muat ulang">↻ <span class="refresh-label">Muat ulang</span></button><button id="topNewOrder" class="btn small" data-view="new">+ Pesanan</button></div></header><div id="publicAnnouncement" class="public-notice" hidden></div>
   <main id="main" class="main"></main></section><nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama"></nav>
@@ -546,7 +546,7 @@ function render(){
    const draw=()=>{const q=$('searchData').value.toLowerCase(),filtered=list.filter(x=>[x.name,x.phone,x.address].join(' ').toLowerCase().includes(q));$('dataList').innerHTML=filtered.length?table(customer?['Nama','WhatsApp','Alamat','Pesanan','']:['Produk / jasa','Satuan','Harga',''],filtered.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td>'+(customer?'<td>'+esc(x.phone||'—')+'</td><td>'+esc(x.address||'—')+'</td><td>'+state.orders.filter(o=>o.customerId===x.id).length+'</td>':'<td>'+esc(x.unit)+'</td><td>'+rp(x.price)+'</td>')+'<td><button class="btn secondary small" data-act="'+(customer?'customer':'product')+'" data-id="'+esc(x.id)+'">Edit</button></td></tr>').join('')):empty('Belum ada data','Tambahkan '+(customer?'pelanggan':'produk')+' untuk memulai.');};$('searchData').oninput=draw;draw();
  }
  if(view==='new')renderOrderForm();
- if(view==='reminders') main.innerHTML=heading('Pengingat','Pantau deadline pesanan sebelum terlambat.')+renderAlarmCard()+'<div class="metrics">'+metric('Terlambat',up.filter(o=>Date.parse(o.due)<Date.now()).length,'reminders','red')+metric('Mendekati deadline',up.filter(o=>Date.parse(o.due)>=Date.now()).length,'calendar','amber')+'</div>'+panel('Daftar prioritas','<div class="panel-body">'+dueCards(up)+'<p class="hint" style="margin-top:16px">Notifikasi dan alarm memerlukan tab KitOrder tetap terbuka. Alarm dapat diatur pada setiap pesanan atau melalui Pengaturan usaha.</p></div>');
+ if(view==='reminders') main.innerHTML=heading('Pengingat','Pantau deadline pesanan sebelum terlambat.')+renderAlarmCard()+'<div class="metrics">'+metric('Terlambat',up.filter(o=>Date.parse(o.due)<Date.now()).length,'reminders','red')+metric('Mendekati deadline',up.filter(o=>Date.parse(o.due)>=Date.now()).length,'calendar','amber')+'</div>'+panel('Daftar prioritas','<div class="panel-body">'+dueCards(up)+'<p class="hint" style="margin-top:16px">Aktifkan pengingat latar belakang untuk notifikasi meski aplikasi ditutup. Aktifkan alarm suara untuk pembacaan pesanan saat aplikasi terbuka.</p></div>');
  if(view==='calendar'){
    const y=month.getFullYear(),m=month.getMonth(),start=(new Date(y,m,1).getDay()+6)%7,last=new Date(y,m+1,0).getDate(),today=new Date(),cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>'<div class="day-label">'+x+'</div>');
    for(let i=0;i<start;i++)cells.push('<div class="blank"></div>');for(let d=1;d<=last;d++){let list=state.orders.filter(o=>{const t=wibIso(o.due);return t.slice(0,10)===String(y)+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')&&o.status!=='Batal';});cells.push('<div class="'+(today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d?'today':'')+'"><strong>'+d+'</strong>'+list.map(o=>'<button data-act="detail" data-id="'+esc(o.id)+'">'+esc(o.customerName)+'</button>').join('')+'</div>')}while(cells.length%7)cells.push('<div class="blank"></div>');main.innerHTML=heading('Kalender','Jadwal deadline pesanan.')+panel(month.toLocaleDateString('id-ID',{year:'numeric',month:'long'}),'<div class="calendar">'+cells.join('')+'</div>','<div class="flex"><button class="btn secondary small" data-act="prevMonth">‹</button><button class="btn secondary small" data-act="nextMonth">›</button></div>');
@@ -574,26 +574,29 @@ function deadlineFields(label,value){
 function toDue(d){if(!d.dueDate)return '';if(!/^\d{4}-\d{2}-\d{2}$/.test(d.dueDate)||!/^([01]\d|2[0-3])$/.test(d.dueHour)||!/^([0-5]\d)$/.test(d.dueMinute))throw Error('Tanggal atau jam deadline tidak valid.');const out=new Date(d.dueDate+'T'+d.dueHour+':'+d.dueMinute+':00+07:00').toISOString();if(wibIso(out).slice(0,10)!==d.dueDate)throw Error('Tanggal deadline tidak valid.');return out;}
 function orderAlarmField(value){return '<label>Alarm pengerjaan<select name="alarmLead">'+alarmOptions(value,true)+'</select></label>';}
 function defaultAlarmField(value){return '<label>Alarm default usaha<select name="alarmMinutes">'+alarmOptions(value,false)+'</select></label>';}
-let alarmEnabled=false,alarmCtx=null,alarmItems=[],alarmDue=[],alarmBusy=false,alarmLastBeep=0,alarmAck={};
+let alarmEnabled=false,alarmCtx=null,alarmItems=[],alarmDue=[],alarmBusy=false,alarmLastBeep=0,alarmAck={},alarmLastSpeech=0,alarmSpeechKey='';
 function alarmKey(a){return a.tenant+'|'+a.id+'|'+a.due+'|'+a.lead;}
 function loadAlarmAck(){try{alarmAck=JSON.parse(sessionStorage.getItem(SESSION_KEY+'_alarm_ack')||'{}')||{};}catch(_){alarmAck={};}}
 function saveAlarmAck(){const pairs=Object.entries(alarmAck).slice(-1000);alarmAck=Object.fromEntries(pairs);sessionStorage.setItem(SESSION_KEY+'_alarm_ack',JSON.stringify(alarmAck));}
-function hideAlarm(){alarmDue=[];$('alarmPopup').hidden=true;}
+function hideAlarm(){if(alarmDue.length){window.speechSynthesis?.cancel();alarmSpeechKey='';alarmLastSpeech=0;}alarmDue=[];$('alarmPopup').hidden=true;}
 function resetAlarm(){alarmEnabled=false;hideAlarm();alarmItems=[];alarmAck={};alarmLastBeep=0;sessionStorage.removeItem(SESSION_KEY+'_alarm_ack');}
 async function unlockAlarm(){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Browser tidak mendukung alarm suara.');if(!alarmCtx||alarmCtx.state==='closed')alarmCtx=new Audio();if(alarmCtx.state==='suspended')await alarmCtx.resume();if(alarmCtx.state!=='running')throw Error('Suara diblokir browser. Klik aktifkan alarm lagi.');}
 function beepAlarm(){if(!alarmCtx||alarmCtx.state!=='running')return;const t=alarmCtx.currentTime;[[0,820],[0.23,1080],[0.46,820]].forEach(([start,hz])=>{const o=alarmCtx.createOscillator(),v=alarmCtx.createGain();o.type='sine';o.frequency.value=hz;v.gain.setValueAtTime(0,t+start);v.gain.linearRampToValueAtTime(.09,t+start+.02);v.gain.linearRampToValueAtTime(0,t+start+.16);o.connect(v);v.connect(alarmCtx.destination);o.start(t+start);o.stop(t+start+.18);});}
 function updateAlarmUI(){if($('app').hidden)return;updateWorkspaceTools(ADMIN_PORTAL&&workMode==='platform');if(view==='reminders'&&workspaceId)render();}
-async function toggleAlarm(){if(alarmEnabled){alarmEnabled=false;hideAlarm();updateAlarmUI();toast('Alarm suara dinonaktifkan.');return;}try{await unlockAlarm();loadAlarmAck();alarmEnabled=true;alarmLastBeep=0;beepAlarm();updateAlarmUI();toast('Alarm aktif untuk semua usaha di akun ini.');await refreshAlarms();}catch(err){toast(err.message,true);}}
-async function testAlarm(){try{await unlockAlarm();beepAlarm();toast('Tes bunyi alarm.');}catch(err){toast(err.message,true);}}
+function reminderSentence(customer,status){return 'Ada pesanan dari '+(String(customer||'pelanggan').slice(0,80))+(status==='Proses'?' yang masih dikerjakan.':' yang belum dikerjakan.');}
+function alarmSpeechText(due){return due.slice(0,3).map(a=>reminderSentence(a.customer,a.status)).join(' ')+(due.length>3?' Dan '+(due.length-3)+' pesanan lainnya.':'');}
+function speakAlarm(message){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;const u=new window.SpeechSynthesisUtterance(message);u.lang='id-ID';u.rate=.95;const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('id'));if(voice)u.voice=voice;window.speechSynthesis.speak(u);return true;}catch(_){return false;}}
+async function toggleAlarm(){if(alarmEnabled){alarmEnabled=false;hideAlarm();updateAlarmUI();toast('Alarm suara dinonaktifkan.');return;}try{await unlockAlarm();loadAlarmAck();alarmEnabled=true;alarmLastBeep=0;beepAlarm();speakAlarm('Alarm pesanan KitOrder aktif.');updateAlarmUI();toast('Alarm aktif untuk semua usaha di akun ini.');await refreshAlarms();}catch(err){toast(err.message,true);}}
+async function testAlarm(){try{await unlockAlarm();beepAlarm();const spoken=speakAlarm('Tes alarm. Ada pesanan dari Anto yang belum dikerjakan.');toast(spoken?'Tes bunyi dan pembacaan pesanan.':'Tes bunyi alarm. Pembacaan suara tidak didukung browser.');}catch(err){toast(err.message,true);}}
 async function refreshAlarms(){if(!key||!alarmEnabled||alarmBusy||$('app').hidden)return;const token=key;alarmBusy=true;try{const list=await api('authReminderList');if(key===token&&alarmEnabled){alarmItems=Array.isArray(list)?list:[];checkAlarm();}}catch(_){/* cached deadlines remain usable during connection issues */}finally{alarmBusy=false;}}
 function checkAlarm(){
  if(!alarmEnabled||!key||$('app').hidden){hideAlarm();return;}
  const t=Date.now(),due=alarmItems.filter(a=>Number(a.trigger)<=t&&Number(alarmAck[alarmKey(a)]||0)<=t);
  if(!due.length){hideAlarm();return;}
  alarmDue=due;const panel=$('alarmPopup');$('alarmTitle').textContent='Alarm pengerjaan ('+due.length+')';
- $('alarmList').innerHTML=due.slice(0,5).map(a=>'<li><strong>'+esc(a.business)+'</strong> · '+esc(a.invoice)+'<br>'+esc(a.customer||'')+' · '+esc(date(a.due))+'</li>').join('')+(due.length>5?'<li>+'+(due.length-5)+' pesanan lainnya</li>':'');
+ $('alarmList').innerHTML=due.slice(0,5).map(a=>'<li><strong>'+esc(a.business)+'</strong> · '+esc(a.invoice)+'<br>'+esc(reminderSentence(a.customer,a.status))+' · '+esc(date(a.due))+'</li>').join('')+(due.length>5?'<li>+'+(due.length-5)+' pesanan lainnya</li>':'');
  $('alarmNote').textContent=alarmCtx?.state==='running'?'Selesaikan atau tunda pengingat.':'Suara sedang diblokir browser. Klik Tes suara untuk mengaktifkan ulang.';
- panel.hidden=false;if(t-alarmLastBeep>=5000){beepAlarm();alarmLastBeep=t;}
+ panel.hidden=false;const signature=due.map(alarmKey).sort().join(';');if(signature!==alarmSpeechKey||t-alarmLastSpeech>=60000){if(!window.speechSynthesis?.speaking){alarmSpeechKey=signature;alarmLastSpeech=t;beepAlarm();alarmLastBeep=t;speakAlarm(alarmSpeechText(due));}}else if(t-alarmLastBeep>=5000&&!window.speechSynthesis?.speaking){beepAlarm();alarmLastBeep=t;}
 }
 function acknowledgeAlarm(snooze){const until=snooze?Date.now()+5*60000:Number.MAX_SAFE_INTEGER;alarmDue.forEach(a=>alarmAck[alarmKey(a)]=until);saveAlarmAck();hideAlarm();toast(snooze?'Alarm ditunda 5 menit.':'Alarm dihentikan untuk deadline ini.');}
 let backgroundEnabled=false,backgroundBusy=false;
@@ -635,19 +638,20 @@ async function stopBackgroundOnLogout(){
 }
 function renderBackgroundCard(){
  if(ADMIN_PORTAL)return '';
- return '<div class="alarm-card"><div><h2>Pengingat saat aplikasi ditutup '+(backgroundEnabled?'• Aktif':'')+'</h2><p>Notifikasi perangkat untuk seluruh usaha di akun ini. Server memeriksa deadline setiap 5 menit. Bunyi mengikuti pengaturan perangkat; koneksi internet dan izin notifikasi diperlukan.</p></div><div class="flex"><button class="btn '+(backgroundEnabled?'secondary alarm-on':'')+'" data-act="backgroundToggle">'+(backgroundEnabled?'Nonaktifkan pengingat':'Aktifkan pengingat latar belakang')+'</button>'+(backgroundEnabled?'<button class="btn secondary" data-act="backgroundTest">Tes notifikasi</button>':'')+'</div></div>';
+ return '<div class="alarm-card"><div><h2>Pengingat saat aplikasi ditutup '+(backgroundEnabled?'• Aktif':'')+'</h2><p>Notifikasi perangkat untuk seluruh usaha di akun ini. Server memeriksa deadline setiap 5 menit. Notifikasi menyebut nama pelanggan dan status pesanan. Bunyi mengikuti pengaturan perangkat; pembacaan suara otomatis tersedia saat KitOrder terbuka. Koneksi internet dan izin notifikasi diperlukan.</p></div><div class="flex"><button class="btn '+(backgroundEnabled?'secondary alarm-on':'')+'" data-act="backgroundToggle">'+(backgroundEnabled?'Nonaktifkan pengingat':'Aktifkan pengingat latar belakang')+'</button>'+(backgroundEnabled?'<button class="btn secondary" data-act="backgroundTest">Tes notifikasi</button>':'')+'</div></div>';
 }
-function renderAlarmCard(){return renderBackgroundCard()+'<div class="alarm-card"><div><h2>Alarm suara saat tab terbuka '+(alarmEnabled?'• Aktif':'')+'</h2><p>Alarm suara berulang untuk semua usaha selama tab KitOrder terbuka. Aktifkan kembali setelah membuka ulang halaman.</p></div><div class="flex"><button class="btn '+(alarmEnabled?'secondary alarm-on':'')+'" data-act="alarmToggle">'+(alarmEnabled?'Matikan alarm':'Aktifkan alarm suara')+'</button><button class="btn secondary" data-act="alarmTest">Tes suara</button></div></div>';}
+function renderAlarmCard(){return renderBackgroundCard()+'<div class="alarm-card"><div><h2>Alarm suara saat tab terbuka '+(alarmEnabled?'• Aktif':'')+'</h2><p>Alarm akan berbunyi dan membacakan nama pelanggan serta status pesanan (Bahasa Indonesia) selama KitOrder terbuka. Aktifkan kembali setelah membuka ulang halaman.</p></div><div class="flex"><button class="btn '+(alarmEnabled?'secondary alarm-on':'')+'" data-act="alarmToggle">'+(alarmEnabled?'Matikan alarm':'Aktifkan alarm suara')+'</button><button class="btn secondary" data-act="alarmTest">Tes suara</button></div></div>';}
 
 function safeHttps(v){try{const u=new URL(String(v||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(_){return '';}}
-function safeQrisImage(v){return typeof v==='string'&&v.length<=32000&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';}
+function safeQrisImage(v){return typeof v==='string'&&v.length<=800000&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';}
+function hasQrisImage(c){return !!(c.qrisAssetId||safeQrisImage(c.qrisImage));}
 function methodLabel(v){return ['QRIS','Tunai','Transfer'].includes(v)?v:'Belum ditentukan';}
 function statusLabel(v){return {Baru:'Pesanan diterima',Konfirmasi:'Pesanan dikonfirmasi',Proses:'Sedang dikerjakan',Siap:'Siap diambil / dikirim',Selesai:'Pesanan sudah selesai',Batal:'Pesanan dibatalkan'}[v]||v;}
 function paymentMethodField(label,name,value,blank='Belum ditentukan',required=false){
  return '<label>'+label+'<select name="'+name+'" '+(required?'required':'')+'>'+(blank?'<option value="" '+(!value?'selected':'')+'>'+esc(blank)+'</option>':'')+['Tunai','QRIS','Transfer'].map(m=>'<option value="'+m+'" '+(m===value?'selected':'')+'>'+m+'</option>').join('')+'</select></label>';
 }
 function paymentSettingsFields(c){
- return '<section class="pay-setup stack"><h2>Metode pembayaran</h2><div><h3>Transfer bank</h3><div class="form-grid">'+field('Nama bank','bankName',c.bankName||'')+field('Nama pemilik rekening','bankAccountName',c.bankAccountName||'')+field('Nomor rekening','bankAccountNo',c.bankAccountNo||'')+'</div></div><div><h3>QRIS</h3>'+field('Tautan pembayaran QRIS dari penyedia (opsional)','qrisUrl',c.qrisUrl||'','url')+'<label style="margin-top:12px">Unggah gambar QRIS usaha<input id="qrisFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp"><span class="hint">Maksimal 10 MB · PNG, JPG/JPEG, WebP, GIF, atau BMP.</span></label><img id="qrisPreview" class="track-qr" '+(safeQrisImage(c.qrisImage)?'src="'+esc(c.qrisImage)+'"':'hidden')+' alt="Pratinjau kode QRIS"><div class="flex"><button id="qrisClear" type="button" class="btn secondary small" '+(safeQrisImage(c.qrisImage)?'':'hidden')+'>Hapus gambar QRIS</button></div><p id="qrisHint" class="hint">Unggah kode QRIS merchant milik usaha Anda. Atau, gunakan tautan pembayaran resmi dari penyedia. Coba pindai pratinjau sebelum menyimpan. Konfirmasi pembayaran masih manual.</p></div></section>';
+ return '<section class="pay-setup stack"><h2>Metode pembayaran</h2><div><h3>Transfer bank</h3><div class="form-grid">'+field('Nama bank','bankName',c.bankName||'')+field('Nama pemilik rekening','bankAccountName',c.bankAccountName||'')+field('Nomor rekening','bankAccountNo',c.bankAccountNo||'')+'</div></div><div><h3>QRIS</h3>'+field('Tautan pembayaran QRIS dari penyedia (opsional)','qrisUrl',c.qrisUrl||'','url')+'<label style="margin-top:12px">Unggah gambar QRIS usaha<input id="qrisFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp"><span class="hint">Maksimal 10 MB · PNG, JPG/JPEG, WebP, GIF, atau BMP. Gambar dioptimalkan otomatis.</span></label><img id="qrisPreview" class="track-qr" '+(safeQrisImage(c.qrisImage)?'src="'+esc(c.qrisImage)+'"':'hidden')+' alt="Pratinjau kode QRIS"><div class="flex"><button id="qrisClear" type="button" class="btn secondary small" '+(hasQrisImage(c)?'':'hidden')+'>Hapus gambar QRIS</button></div><p id="qrisHint" class="hint">Unggah kode QRIS merchant milik usaha Anda. Atau, gunakan tautan pembayaran resmi dari penyedia. Coba pindai pratinjau sebelum menyimpan. Konfirmasi pembayaran masih manual.</p></div></section>';
 }
 async function qrisInputMime(file){
  if(!file||!Number.isFinite(file.size)||file.size<=0||file.size>10*1024*1024)throw Error('Pilih file gambar QRIS maksimal 10 MB.');
@@ -662,26 +666,30 @@ async function qrisInputMime(file){
 async function readQrisImage(file){
  const mime=await qrisInputMime(file),blob=file.type===mime?file:new Blob([file],{type:mime});
  const raw=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(Error('Gambar tidak dapat dibaca.'));fr.readAsDataURL(blob);});
- if(safeQrisImage(raw))return raw;
  const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('Gambar tidak dapat dibuka.'));i.src=raw;});
+ if(safeQrisImage(raw))return raw;
  const cv=document.createElement('canvas'),cx=cv.getContext('2d');
- for(const size of [768,640,512,400]){
+ for(const size of [1600,1280,1024,768,640,512,400]){
   const scale=Math.min(1,size/Math.max(img.width,img.height));cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
   for(const data of [cv.toDataURL('image/png'),cv.toDataURL('image/jpeg',0.94),cv.toDataURL('image/jpeg',0.84),cv.toDataURL('image/jpeg',0.72)])if(safeQrisImage(data))return data;
  }
- throw Error('Gambar terlalu besar. Potong gambar hingga hanya area QRIS, atau gunakan tautan pembayaran.');
+ throw Error('Gambar tidak berhasil dioptimalkan. Coba simpan ulang sebagai PNG atau JPG.');
 }
 function setupPaymentSettings(c){
- let qris=safeQrisImage(c.qrisImage),working=false;const form=$('settingsForm'),f=$('qrisFile'),preview=$('qrisPreview'),clear=$('qrisClear'),hint=$('qrisHint');
- function update(){preview.hidden=!qris;if(qris)preview.src=qris;else preview.removeAttribute('src');clear.hidden=!qris;}
- f.onchange=async()=>{const file=f.files?.[0];if(!file)return;working=true;hint.textContent='Memproses gambar QRIS…';try{const data=await readQrisImage(file);if($('settingsForm')!==form)return;qris=data;update();hint.textContent='Gambar siap. Pastikan QRIS dapat dipindai sebelum menyimpan.';}catch(err){hint.textContent=err.message;toast(err.message,true);}finally{working=false;f.value='';}};
- clear.onclick=()=>{if(working)return;qris='';update();hint.textContent='Gambar akan dihapus setelah pengaturan disimpan.';};
- form.onsubmit=e=>{e.preventDefault();if(working){toast('Tunggu gambar selesai diproses.',true);return;}const d=Object.fromEntries(new FormData(form));d.qrisImage=qris;mutate('saveSettings',d,'Pengaturan tersimpan.');};
+ let qris=safeQrisImage(c.qrisImage),working=false,action='keep',has=hasQrisImage(c),generation=0;
+ const form=$('settingsForm'),f=$('qrisFile'),preview=$('qrisPreview'),clear=$('qrisClear'),hint=$('qrisHint');
+ const current=()=> $('settingsForm')===form;
+ function update(){preview.hidden=!qris;if(qris)preview.src=qris;else preview.removeAttribute('src');clear.hidden=!has;}
+ update();
+ if(c.qrisAssetId){hint.textContent='Memuat pratinjau QRIS…';const version=generation;api('getQrisImage').then(r=>{if(!current()||generation!==version)return;qris=safeQrisImage(r.image);update();hint.textContent=qris?'Gambar QRIS tersimpan. Coba pindai pratinjau sebelum menyimpan.':'Gambar belum dapat ditampilkan. Unggah gambar baru jika diperlukan.';}).catch(()=>{if(current()&&generation===version)hint.textContent='Pratinjau belum dapat dimuat. Gambar tersimpan tidak dihapus.';});}
+ f.onchange=async()=>{const file=f.files?.[0];if(!file)return;const version=++generation;working=true;hint.textContent='Memproses gambar QRIS…';try{const data=await readQrisImage(file);if(!current()||generation!==version)return;qris=data;action='replace';has=true;update();hint.textContent='Gambar siap. Pastikan QRIS dapat dipindai sebelum menyimpan.';}catch(err){if(current()&&generation===version){hint.textContent=err.message;toast(err.message,true);}}finally{if(generation===version){working=false;f.value='';}}};
+ clear.onclick=()=>{if(working)return;generation++;qris='';has=false;action='remove';update();hint.textContent='Gambar akan dihapus setelah pengaturan disimpan.';};
+ form.onsubmit=e=>{e.preventDefault();if(working){toast('Tunggu gambar selesai diproses.',true);return;}const d=Object.fromEntries(new FormData(form));d.qrisImageAction=action;if(action==='replace')d.qrisImage=qris;mutate('saveSettings',d,'Pengaturan tersimpan.');};
 }
 function updateMethodHint(m){
  const hint=$('payMethodHint'),c=state.settings,box=$('orderQrisFields');if(!hint||!box)return;box.hidden=m!=='QRIS';
  const url=$('orderForm').querySelector('[name=qrisPaymentUrl]')?.value;
- hint.textContent=m==='Transfer'?(c.bankName&&c.bankAccountName&&c.bankAccountNo?'Instruksi transfer: '+c.bankName+' · '+c.bankAccountName+' · '+c.bankAccountNo:'Lengkapi rekening transfer di Pengaturan usaha.'):m==='QRIS'?(safeHttps(url||c.qrisUrl)||safeQrisImage(c.qrisImage)?'Link atau gambar QRIS akan tersedia bagi pelanggan.':'Isi tautan khusus pesanan atau unggah QRIS di Pengaturan usaha.'):m==='Tunai'?'Pelanggan membayar langsung kepada penjual.':'Tentukan metode jika ingin menyertakan instruksi pembayaran.';
+ hint.textContent=m==='Transfer'?(c.bankName&&c.bankAccountName&&c.bankAccountNo?'Instruksi transfer: '+c.bankName+' · '+c.bankAccountName+' · '+c.bankAccountNo:'Lengkapi rekening transfer di Pengaturan usaha.'):m==='QRIS'?(safeHttps(url||c.qrisUrl)||hasQrisImage(c)?'Link atau gambar QRIS akan tersedia bagi pelanggan.':'Isi tautan khusus pesanan atau unggah QRIS di Pengaturan usaha.'):m==='Tunai'?'Pelanggan membayar langsung kepada penjual.':'Tentukan metode jika ingin menyertakan instruksi pembayaran.';
 }
 function trackingLink(o){return o.trackingKey?'https://kitorder.pages.dev/#track='+encodeURIComponent(workspaceId+'.'+o.id+'.'+o.trackingKey):'';}
 function trackingControls(o){
@@ -811,14 +819,14 @@ function whatsappMessage(o,c,kind){
   if(c.bankName&&c.bankAccountName&&c.bankAccountNo)msg+='\n*Bank:* '+c.bankName+'\n*Atas nama:* '+c.bankAccountName+'\n*No. rekening:* '+c.bankAccountNo;
   else msg+='\nMohon hubungi penjual untuk informasi rekening.';
  }
- else if(m==='QRIS'){const pay=safeHttps(o.qrisPaymentUrl||c.qrisUrl);msg+='\n\n*Metode pembayaran: QRIS*';if(pay||safeQrisImage(c.qrisImage))msg+='\n*Link pembayaran QRIS:* '+(pay||link)+'\nPembayaran dikonfirmasi oleh penjual.';else msg+='\nMohon hubungi penjual untuk informasi QRIS.';}
+ else if(m==='QRIS'){const pay=safeHttps(o.qrisPaymentUrl||c.qrisUrl);msg+='\n\n*Metode pembayaran: QRIS*';if(pay||hasQrisImage(c))msg+='\n*Link pembayaran QRIS:* '+(pay||link)+'\nPembayaran dikonfirmasi oleh penjual.';else msg+='\nMohon hubungi penjual untuk informasi QRIS.';}
  else if(m==='Tunai')msg+='\n\n*Metode pembayaran: Tunai*\nSilakan bayar langsung kepada penjual.';
  else msg+='\n\n*Metode pembayaran:* Belum ditentukan.';
  msg+='\n\n*Pantau progres pesanan:*\n'+link+'\n\nTerima kasih,\n'+c.name;
  return msg;
 }
 function csv(){const safe=x=>{let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const rows=[['Invoice','Pelanggan','Tanggal','Deadline','Status','Total','Terbayar','Piutang'],...liveOrders().map(o=>[o.invoice,o.customerName,date(o.createdAt),date(o.due),o.status,o.total,o.paid,o.balance])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='kitorder-laporan.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function remind(){if(!$('app').hidden&&'Notification'in window&&Notification.permission==='granted'){dueSoon().forEach(o=>{let id=o.id+'_'+(Date.parse(o.due)<Date.now()?'late':'soon');if(!notified.has(id)){notified.add(id);new Notification('KitOrder: '+(Date.parse(o.due)<Date.now()?'Pesanan terlambat':'Deadline mendekat'),{body:o.invoice+' · '+o.customerName+' · '+date(o.due)});}})}}
+async function remind(){if(!$('app').hidden&&!backgroundEnabled&&'Notification'in window&&Notification.permission==='granted'){dueSoon().forEach(o=>{let id=o.id+'_'+(Date.parse(o.due)<Date.now()?'late':'soon');if(!notified.has(id)){notified.add(id);new Notification('KitOrder: '+(Date.parse(o.due)<Date.now()?'Pesanan terlambat':'Deadline mendekat'),{body:reminderSentence(o.customerName,o.status)+' '+o.invoice+' · '+date(o.due)});}})}}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-view],[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  if(busy&&!['theme','menu','menuClose'].includes(a))return;
